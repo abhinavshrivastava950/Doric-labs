@@ -26,6 +26,12 @@ def test_sample_plan_end_to_end(client, sample_plan):
     assert "3d_extrusion" in body["stages_completed"]
     assert len(body["parse_result"]["rooms"]) > 0
     assert len(body["scene_graph"]["walls"]) > 0
+    assert body["plan_errors"] == []
+    assert body["plan"]["schema_version"] == "1.0.0"
+
+    r = client.get(f"/api/plan/{file_id}")
+    assert r.status_code == 200
+    assert r.json()["plan"]["id"] == file_id
 
     # Results are retrievable afterwards.
     r = client.get(f"/api/scene/{file_id}")

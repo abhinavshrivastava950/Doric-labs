@@ -9,6 +9,9 @@ opencv-python-headless>=4.9.0
 numpy>=1.26.0
 Pillow>=10.0.0
 
+# PlanJSON validation
+jsonschema>=4.21
+
 # Geometry
 shapely>=2.0.0
 networkx>=3.2

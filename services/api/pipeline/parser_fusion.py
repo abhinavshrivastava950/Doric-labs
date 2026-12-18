@@ -12,6 +12,7 @@ import json
 from typing import Optional, List, Tuple
 import numpy as np
 
+from pipeline.rooms_from_walls import drop_isolated_walls, drop_shadow_walls, label_rooms, rooms_from_walls
 from models.parsing import (
     ParseResult, VLMParseResult, CVParseResult,
     WallSegment, Room, Opening, ScaleReference, Point2D,
@@ -186,6 +187,42 @@ def _synthesize_rooms_from_vlm(
     return rooms
 
 
+
+def _legacy_room_choice(vlm_rooms, cv_rooms, ppm, w, h):
+    """Previous strategy, used when rooms cannot be traced from the walls."""
+    # Recalculate CV room areas with corrected scale
+    for room in cv_rooms:
+        if room.vertices:
+            xs = [v.x for v in room.vertices]
+            ys = [v.y for v in room.vertices]
+            pixel_area = abs(max(xs) - min(xs)) * abs(max(ys) - min(ys))
+            room.area_m2 = round(pixel_area / (ppm * ppm), 2)
+
+    # Strategy: use VLM rooms if they have more coverage, assign CV geometry where possible
+    if len(vlm_rooms) >= len(cv_rooms):
+        return vlm_rooms, "vlm_primary"
+
+    # Use CV rooms but apply VLM labels
+    for cv_room in cv_rooms:
+        best_match = None
+        best_dist = float("inf")
+        if cv_room.centroid:
+            for vlm_room in vlm_rooms:
+                if vlm_room.centroid:
+                    dist = np.sqrt(
+                        (cv_room.centroid.x - vlm_room.centroid.x) ** 2 +
+                        (cv_room.centroid.y - vlm_room.centroid.y) ** 2
+                    )
+                    if dist < best_dist:
+                        best_dist = dist
+                        best_match = vlm_room
+        if best_match and best_dist < max(w, h) * 0.3:
+            cv_room.label = best_match.label
+            cv_room.room_type = best_match.room_type
+            cv_room.area_m2 = best_match.area_m2 if best_match.area_m2 > cv_room.area_m2 * 0.5 else cv_room.area_m2
+    return cv_rooms, "cv_primary"
+
+
 def fuse_parsers(
     vlm_result: VLMParseResult,
     cv_result: CVParseResult,
@@ -213,51 +250,34 @@ def fuse_parsers(
         wall.length_m = round(length_px / ppm, 2)
         wall.thickness_m = max(0.1, round(wall.thickness_px / ppm, 3))
 
-    # Step 3: Get rooms — prefer VLM rooms (they have labels and types)
+    # Drop free-floating segments (scale bars, dimension lines) before using walls.
+    walls = drop_shadow_walls(drop_isolated_walls(walls))
+
+    # Step 3: Rooms. Preferred: rooms traced from the wall layout (no AI), named
+    # by the VLM only when a real VLM call happened (mock rooms are fixed
+    # placeholders unrelated to the image).
     vlm_rooms = _synthesize_rooms_from_vlm(vlm_result, ppm)
     cv_rooms = cv_result.rooms
-
-    # Recalculate CV room areas with corrected scale
-    for room in cv_rooms:
-        if room.vertices:
-            xs = [v.x for v in room.vertices]
-            ys = [v.y for v in room.vertices]
-            pixel_area = abs(max(xs) - min(xs)) * abs(max(ys) - min(ys))
-            room.area_m2 = round(pixel_area / (ppm * ppm), 2)
-
-    # Strategy: use VLM rooms if they have more coverage, assign CV geometry where possible
-    if len(vlm_rooms) >= len(cv_rooms):
-        final_rooms = vlm_rooms
-        source = "vlm_primary"
+    wall_rooms = rooms_from_walls(walls, image_dims, ppm)
+    if wall_rooms:
+        if vlm_result.raw_response:
+            label_rooms(wall_rooms, vlm_rooms)
+        for room in wall_rooms:
+            if room.room_type == "other":
+                room.room_type = _classify_room_type(room.label)
+        final_rooms = wall_rooms
+        source = "walls"
     else:
-        # Use CV rooms but apply VLM labels
-        final_rooms = cv_rooms
-        # Try to assign labels from VLM
-        for cv_room in final_rooms:
-            best_match = None
-            best_dist = float("inf")
-            if cv_room.centroid:
-                for vlm_room in vlm_rooms:
-                    if vlm_room.centroid:
-                        dist = np.sqrt(
-                            (cv_room.centroid.x - vlm_room.centroid.x) ** 2 +
-                            (cv_room.centroid.y - vlm_room.centroid.y) ** 2
-                        )
-                        if dist < best_dist:
-                            best_dist = dist
-                            best_match = vlm_room
-            if best_match and best_dist < max(w, h) * 0.3:
-                cv_room.label = best_match.label
-                cv_room.room_type = best_match.room_type
-                cv_room.area_m2 = best_match.area_m2 if best_match.area_m2 > cv_room.area_m2 * 0.5 else cv_room.area_m2
-        source = "cv_primary"
+        final_rooms, source = _legacy_room_choice(vlm_rooms, cv_rooms, ppm, w, h)
 
     print(f"Fusion: {len(final_rooms)} rooms ({source}), {len(walls)} walls")
 
-    # Step 4: Openings from CV
+    # Step 4: Openings from CV. The CV parser stores opening widths in pixels
+    # (it needs them in pixels to estimate scale from door widths); convert to
+    # meters with the final scale.
     openings = cv_result.openings
     for opening in openings:
-        opening.width_m = round(opening.width_m / (cv_result.scale.pixels_per_meter / ppm) if cv_result.scale.pixels_per_meter != ppm else opening.width_m, 2)
+        opening.width_m = round(opening.width_m / ppm, 3)
 
     # Build result
     result = ParseResult(

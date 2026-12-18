@@ -4,6 +4,7 @@ Main application entry point with auth, save/history, and full pipeline.
 """
 
 import os
+import sys
 import uuid
 import json
 import hashlib
@@ -21,6 +22,14 @@ from pydantic import BaseModel, EmailStr
 from dotenv import load_dotenv
 
 load_dotenv()
+
+# Pipeline logs use non-ASCII symbols (arrows, m²). On Windows consoles the
+# default encoding cannot print them and the analysis would crash mid-run.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
 
 # Environment configuration
 MOCK_MODE = os.getenv("MOCK_MODE", "true").lower() == "true"
@@ -328,6 +337,18 @@ async def analyze_floor_plan(
         geometry_result = geometry_analyzer.analyze(parse_result, debug_dir=analysis_debug_dir)
         stages_completed.append("geometry_analysis")
 
+        # Stage 5b: PlanJSON, the contract the 3D builder renders from
+        print(f"\n[{file_id}] Stage 5b: PlanJSON...")
+        from pipeline.planjson import build_planjson, validate_plan
+        plan = build_planjson(
+            parse_result, geometry_result, plan_id=file_id,
+            llm_calls=1 if vlm_result.raw_response else 0,
+        )
+        plan_errors = validate_plan(plan)
+        if plan_errors:
+            print(f"  PlanJSON invalid ({len(plan_errors)} problems): {plan_errors[:3]}")
+        stages_completed.append("planjson")
+
         # Stage 6: Structural Validation
         print(f"\n[{file_id}] Stage 6: Structural Validation...")
         structural_validator = StructuralValidator()
@@ -408,6 +429,8 @@ async def analyze_floor_plan(
             "foundation_result": foundation_result,
             "plinth_result": plinth_result,
             "report": serialize_pydantic(report),
+            "plan": plan if not plan_errors else None,
+            "plan_errors": plan_errors,
             "analyzed_at": datetime.now().isoformat(),
             "summary": {
                 "room_count": room_count,
@@ -532,6 +555,22 @@ async def get_scene(file_id: str):
             return {"status": "success", "scene": scene_data}
 
     raise HTTPException(status_code=404, detail=f"Scene not found for file {file_id}.")
+
+
+@app.get("/api/plan/{file_id}")
+async def get_plan(file_id: str):
+    """Get the PlanJSON for an analyzed plan (input for the 3D builder)."""
+    data = analysis_cache.get(file_id)
+    if data is None:
+        cache_path = CACHE_DIR / f"{file_id}.json"
+        if cache_path.exists():
+            with open(cache_path, "r") as f:
+                data = json.load(f)
+    if data and data.get("plan"):
+        return {"status": "success", "plan": data["plan"]}
+    if data and data.get("plan_errors"):
+        raise HTTPException(status_code=422, detail={"message": "Plan could not be converted", "errors": data["plan_errors"]})
+    raise HTTPException(status_code=404, detail=f"Plan not found for file {file_id}.")
 
 
 @app.get("/api/report/{file_id}")

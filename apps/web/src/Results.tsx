@@ -1,5 +1,8 @@
-import { useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import type { AnalysisResult } from '@/types'
+import { isPlanJSON } from './three/planjson.ts'
+
+const HouseViewer = lazy(() => import('./three/viewer/HouseViewer.tsx'))
 import './results.css'
 import {
   ThreeViewer,
@@ -100,10 +103,13 @@ interface ReportExtras {
   vastu_result?: Vastu
   foundation_result?: Foundation
   plinth_result?: Plinth
+  plan?: unknown
 }
 
 export default function Results({ data }: { data: AnalysisResult }) {
   const result = data as ReportExtras & AnalysisResult
+  // PlanJSON from the API, checked against the shared schema before it reaches the 3D builder.
+  const plan = useMemo(() => (isPlanJSON(result.plan) ? result.plan : null), [result.plan])
   const [selectedWallId, setSelectedWallId] = useState<string>()
   const [activeTab, setActiveTab] = useState<TabId>('walls')
   return (
@@ -119,32 +125,40 @@ export default function Results({ data }: { data: AnalysisResult }) {
             position: 'relative',
           }}
         >
-          {result.scene_graph ? (
-            <ThreeViewer
-              sceneGraph={result.scene_graph}
-              selectedWallId={selectedWallId}
-              onWallSelect={setSelectedWallId}
-              className="w-full h-full"
-            />
+          {plan ? (
+            <Suspense fallback={<ThreeViewerPlaceholder className="w-full h-full" />}>
+              <HouseViewer plan={plan} />
+            </Suspense>
           ) : (
-            <ThreeViewerPlaceholder className="w-full h-full" />
+            <>
+              {result.scene_graph ? (
+                <ThreeViewer
+                  sceneGraph={result.scene_graph}
+                  selectedWallId={selectedWallId}
+                  onWallSelect={setSelectedWallId}
+                  className="w-full h-full"
+                />
+              ) : (
+                <ThreeViewerPlaceholder className="w-full h-full" />
+              )}
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '12px',
+                  left: '12px',
+                  background: 'rgba(5,13,26,0.8)',
+                  backdropFilter: 'blur(8px)',
+                  border: '1px solid rgba(255,255,255,0.1)',
+                  borderRadius: '8px',
+                  padding: '4px 10px',
+                  fontSize: '0.7rem',
+                  color: 'var(--color-muted-foreground)',
+                }}
+              >
+                3D View — Click wall/beam/column to inspect
+              </div>
+            </>
           )}
-          <div
-            style={{
-              position: 'absolute',
-              top: '12px',
-              left: '12px',
-              background: 'rgba(5,13,26,0.8)',
-              backdropFilter: 'blur(8px)',
-              border: '1px solid rgba(255,255,255,0.1)',
-              borderRadius: '8px',
-              padding: '4px 10px',
-              fontSize: '0.7rem',
-              color: 'var(--color-muted-foreground)',
-            }}
-          >
-            3D View — Click wall/beam/column to inspect
-          </div>
         </div>
 
         {/* Quick Stats */}
