@@ -16,6 +16,10 @@
   --font-mono: 'SFMono-Regular', Consolas, monospace;
   --color-background: #faf9f4;
   --color-foreground: #24251f;
+  --color-primary: #24251f;
+  --color-primary-foreground: #fffef9;
+  --color-secondary: #efede6;
+  --color-secondary-foreground: #24251f;
   --color-card: #fffef9;
   --color-border: #d5d2c8;
   --color-muted: #efede6;

@@ -1,0 +1,68 @@
+/* The existing report panels and viewer use a dark palette and inline colors.
+   Keep that contrast local to the analysis view. */
+.analysis-results {
+  --color-background: #050d1a;
+  --color-card: #0c1628;
+  --color-foreground: #e2eaf7;
+  --color-muted-foreground: #a1b5ca;
+  --color-muted: #0f1e35;
+  --color-primary: #60a5fa;
+  --color-secondary: #1e3a5f;
+  --color-secondary-foreground: #93c5fd;
+  --color-border: #ffffff20;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  padding: 1rem;
+  margin-block: 1.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(350px, 30%);
+  gap: 1.25rem;
+  border-radius: var(--radius-panel);
+}
+.analysis-results .card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 0.8rem;
+}
+.analysis-results .input {
+  background: #ffffff10;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  width: 100%;
+  padding-inline: 0.75rem;
+}
+.analysis-results .canvas-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.analysis-results .doric-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+.analysis-results .doric-table :is(td, th) {
+  text-align: left;
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.analysis-results .doric-table th {
+  color: var(--color-muted-foreground);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+.analysis-results .doric-table tr {
+  cursor: pointer;
+}
+.analysis-results .doric-table tr:hover {
+  background: #ffffff08;
+}
+.analysis-results .doric-table tr.selected {
+  background: #3b82f61a;
+}
+@media (max-width: 1000px) {
+  .analysis-results {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.6rem;
+  }
+}

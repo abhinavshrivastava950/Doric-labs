@@ -24,8 +24,6 @@ export default defineConfig([
     // Legacy Structura UI, due for a rewrite in the Doric Labs redesign.
     // Rules stay strict for all new code; remove files from this list as they are rewritten.
     files: [
-      'src/App.tsx',
-      'src/components/LoginPage.tsx',
       'src/components/panels/**',
       'src/components/three/ThreeViewer.tsx',
       'src/hooks/useAnalysis.ts',
