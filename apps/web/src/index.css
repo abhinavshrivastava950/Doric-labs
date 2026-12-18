@@ -71,9 +71,6 @@
     color: var(--color-card);
     background: var(--color-accent);
   }
-  html {
-    scroll-padding-top: var(--spacing-header);
-  }
 }
 .frame {
   width: min(100% - var(--spacing-edge) * 2, 108rem);

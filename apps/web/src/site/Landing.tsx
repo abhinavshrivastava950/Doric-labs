@@ -1,4 +1,4 @@
-import { useEffect, useState, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowUpRight,
@@ -94,21 +94,36 @@ function AppLink({ compact = false }) {
 
 function Navigation() {
   const [open, setOpen] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
+  const menu = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (open) menu.current?.querySelector('a')?.focus()
+  }, [open])
   return (
     <header
       className="mast frame"
       onKeyDown={(e) => {
-        if (e.key === 'Escape') setOpen(false)
+        if (e.key === 'Escape' && open) {
+          setOpen(false)
+          toggle.current?.focus()
+        }
       }}
     >
       <Wordmark />
-      <nav aria-label="Main" id="menu" className={open ? 'open' : ''} onClick={() => setOpen(false)}>
+      <nav
+        ref={menu}
+        aria-label="Main"
+        id="menu"
+        className={open ? 'open' : ''}
+        onClick={() => setOpen(false)}
+      >
         <a href="#process">How it works</a>
         <a href="#features">Features</a>
         <a href="#faq">FAQ</a>
       </nav>
       <AppLink compact />
       <button
+        ref={toggle}
         className="menu-button"
         aria-expanded={open}
         aria-controls="menu"

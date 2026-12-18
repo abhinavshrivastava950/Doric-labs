@@ -4,7 +4,7 @@
 - Manrope (variable), Manrope Project Authors, distributed via @fontsource-variable/manrope under the SIL Open Font License 1.1.
 - Lucide React icons under the ISC license, with Feather-derived icons under MIT.
 
-The Doric glyph, paper grain and courtyard house are original work. The three WebP studies are captures of `src/site/hero/scene.ts` at progress 0 (plan), 0.42 (courtyard) and 1 (model). The social card combines these site elements. All assets are local.
+The Doric glyph, paper grain and courtyard house are original work. The WebP studies are captures of `src/site/hero/scene.ts` at progress 0 (plan), 0.42 (courtyard) and 1 (model). The social card combines these site elements. All assets are local.
 
 ## License notices
 ~~~~text

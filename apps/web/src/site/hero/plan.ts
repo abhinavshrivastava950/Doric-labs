@@ -1,11 +1,11 @@
 // The drafting sheet and model share a 12 × 10 m footprint. Draw at print
 // resolution once so the fine lines stay sharp as the camera turns.
-export function draftingSheet() {
+export function draftingSheet(size: number) {
   const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = 3072
+  canvas.width = canvas.height = size
   const pen = canvas.getContext('2d')!
-  pen.translate(1536, 1536)
-  pen.scale(128, 128)
+  pen.translate(size / 2, size / 2)
+  pen.scale(size / 24, size / 24)
   pen.strokeStyle = pen.fillStyle = '#342e26'
   pen.lineWidth = 0.021
 

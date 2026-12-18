@@ -2,6 +2,9 @@
   overflow-x: clip;
   --paper: var(--color-background) url('/grain.svg');
 }
+.chapter {
+  scroll-margin-top: var(--spacing-header);
+}
 .skip {
   position: fixed;
   top: -100px;
@@ -301,13 +304,14 @@
   color: var(--color-accent);
 }
 #faq {
+  overflow-anchor: none;
   display: grid;
   grid-template-columns: 46% 1fr;
 }
-details {
+#faq details {
   border-bottom: 1px solid var(--color-border);
 }
-summary {
+#faq summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -317,19 +321,19 @@ summary {
   font-weight: 550;
   letter-spacing: -0.025em;
 }
-summary::-webkit-details-marker {
+#faq summary::-webkit-details-marker {
   display: none;
 }
-summary svg {
+#faq summary svg {
   flex: none;
   transition: rotate 0.3s;
 }
-details[open] svg {
+#faq details[open] svg {
   rotate: 45deg;
 }
-details p {
+#faq details p {
   margin-bottom: 1.5rem;
-  max-width: 55ch !important;
+  max-width: 55ch;
 }
 .site-end {
   background: var(--color-muted) url('/grain.svg');
@@ -422,7 +426,7 @@ details p {
     align-items: flex-start;
     justify-content: center;
     padding: 0;
-    min-height: 42rem;
+    min-height: 38rem;
   }
   .intro {
     padding-top: clamp(1.5rem, 4svh, 3rem);

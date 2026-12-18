@@ -27,12 +27,13 @@ export function createScene(canvas: HTMLCanvasElement) {
   const sun = new DirectionalLight(0xfff5e4, 2.3)
   sun.castShadow = true
   Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 0.5, far: 55 })
-  sun.shadow.mapSize.set(2048, 2048)
+  const shadowSize = canvas.clientWidth < 760 ? 1024 : 2048
+  sun.shadow.mapSize.set(shadowSize, shadowSize)
   sun.shadow.normalBias = 0.016
-  sun.shadow.radius = 7
+  sun.shadow.radius = shadowSize / 300
   scene.add(new HemisphereLight(0xfffefe, 0xffe7d0, 1.48), sun)
 
-  const sheet = new CanvasTexture(draftingSheet())
+  const sheet = new CanvasTexture(draftingSheet(shadowSize))
   sheet.colorSpace = SRGBColorSpace
   sheet.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy())
   const drawing = new Mesh(
