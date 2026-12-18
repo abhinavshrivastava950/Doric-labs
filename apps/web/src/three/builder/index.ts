@@ -6,6 +6,7 @@ import { doubleDoor, openingTrim, singleDoor, slidingDoor } from '../assets/door
 import { casementWindow, fixedWindow, slidingWindow, ventilator } from '../assets/windows.ts'
 import { Solid, type Footprint } from './solid.ts'
 import { buildWalls, wallRun } from './walls.ts'
+import { floorOcclusion } from './contact.ts'
 
 export interface HomeOptions {
   style?: StylePreset
@@ -59,27 +60,30 @@ function section(group: Group, height: number) {
 export function buildHome(plan: PlanJSON, options: HomeOptions = {}): Group {
   const home = new Group()
   home.name = plan.id
-  const m = createMaterials(options.style)
   const cut = options.cutHeight ?? Infinity
   for (const level of plan.levels) {
+    const m = createMaterials(options.style)
     const floor = new Group()
     floor.name = level.id
     floor.position.y = level.elevation_m
     home.add(floor)
     const slab = level.slab_thickness_m ?? 0.15
     const rooms: Footprint = []
+    const finishes = new Set<MeshStandardMaterial>()
     for (const room of plan.rooms) {
       if (room.level_id !== level.id) continue
       // Normalize either winding and close the outline without mutating the plan.
       const polygon = union([room.polygon.map(p => [p.x, p.y] as [number, number])])
       rooms.push(...polygon)
       const tiled = ['bathroom', 'toilet', 'kitchen', 'utility', 'laundry'].includes(room.type)
-      floor.add(new Solid().slab(polygon, -slab, 0).mesh(room.id, tiled ? m.tile : m.floor))
+      const finish = tiled ? m.tile : m.floor
+      finishes.add(finish)
+      floor.add(new Solid().slab(polygon, -slab, 0).mesh(room.id, finish))
     }
 
     const runs = plan.walls.filter(w => w.level_id === level.id)
       .map(w => wallRun(w, level, plan.openings))
-    const { walls, backing, thresholds, skirting } = buildWalls(runs, rooms, cut)
+    const { walls, base, backing, thresholds, skirting } = buildWalls(runs, rooms, cut)
     floor.add(walls.mesh('Walls', m.wall))
     if (slab > 0) {
       const foundation = new Solid()
@@ -88,7 +92,12 @@ export function buildHome(plan: PlanJSON, options: HomeOptions = {}): Group {
       floor.add(foundation.mesh('Foundation', m.foundation))
     }
     if (thresholds.length) {
+      finishes.add(m.floor)
       floor.add(new Solid().slab(thresholds, 0, 0).mesh('Thresholds', m.floor))
+    }
+    if (base.length && finishes.size) {
+      const contact = floorOcclusion(base)
+      for (const finish of finishes) finish.aoMap = contact
     }
     if (skirting.length) {
       floor.add(new Solid().slab(skirting, 0, Math.min(0.095, cut)).mesh('Skirting', m.trim))
@@ -128,8 +137,7 @@ export function disposeHome(home: Group) {
     materials.add(child.material)
   })
   geometries.forEach(geometry => geometry.dispose())
-  materials.forEach(material => {
-    material.map?.dispose()
-    material.dispose()
-  })
+  const maps = new Set([...materials].flatMap(material => [material.map, material.aoMap]))
+  maps.forEach(map => map?.dispose())
+  materials.forEach(material => material.dispose())
 }

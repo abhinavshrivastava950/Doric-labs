@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { NeutralToneMapping, PCFShadowMap } from 'three'
+import { NeutralToneMapping, Object3D, PCFShadowMap } from 'three'
 import { Box, Boxes, Cuboid, Layers2, RotateCcw, SquareDashed, SquareStack } from 'lucide-react'
 import fixture from '../../../../packages/plan-schema/examples/simple-house.json'
 import { isPlanJSON, type PlanJSON } from '../three/planjson.ts'
@@ -55,6 +55,7 @@ function House({ options }: { options: HomeOptions }) {
 }
 
 export function Builder() {
+  const sunTarget = useMemo(() => new Object3D(), [])
   const [view, setView] = useState<View>('Orbit')
   const [reset, setReset] = useState(0)
   const [options, setOptions] = useState<HomeOptions>({ style: modern })
@@ -84,10 +85,11 @@ export function Builder() {
           <Camera view={view} reset={reset} />
           <hemisphereLight args={['#fffcf5', '#dcd7cc', 1.85]} />
           <directionalLight position={[6, 10, -4]} intensity={0.55} color="#e8f0ff" />
-          <directionalLight castShadow position={[-3, 14, 9]} color="#fff3df" intensity={2.05}
+          <primitive object={sunTarget} position={[5, 0, 4]} />
+          <directionalLight castShadow target={sunTarget} position={[2, 14, 13]} color="#fff3df" intensity={2.05}
             shadow-mapSize-width={2048} shadow-mapSize-height={2048}
-            shadow-camera-left={-11} shadow-camera-right={11}
-            shadow-camera-top={11} shadow-camera-bottom={-11}
+            shadow-camera-left={-8} shadow-camera-right={8}
+            shadow-camera-top={8} shadow-camera-bottom={-8}
             shadow-camera-near={0.1} shadow-camera-far={42}
             shadow-normalBias={0.012} shadow-bias={-0.00008} shadow-radius={5} />
           <mesh rotation-x={-Math.PI / 2} position={[5, -0.153, 4]} receiveShadow>
@@ -129,4 +131,3 @@ export function Builder() {
     </main>
   )
 }
-

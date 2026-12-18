@@ -121,5 +121,5 @@ export function buildWalls(runs: Run[], rooms: Footprint, cut: number) {
   const backing = footprint(runs, -1)
   const thresholds = difference(backing, base)
   const skirting = intersection(rooms, difference(footprint(runs, 0, 0.016), base))
-  return { walls, backing, thresholds, skirting }
+  return { walls, base, backing, thresholds, skirting }
 }

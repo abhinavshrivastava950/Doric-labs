@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { Box3, Matrix4, Raycaster, Vector3 } from 'three'
 import plan from '../../../packages/plan-schema/examples/simple-house.json' with { type: 'json' }
 import { isPlanJSON } from '../src/three/planjson.ts'
-import { buildHome } from '../src/three/builder/index.ts'
+import { buildHome, disposeHome } from '../src/three/builder/index.ts'
+import { warmWood } from '../src/three/materials.ts'
 import { doubleDoor, singleDoor, slidingDoor } from '../src/three/assets/doors.ts'
 import { fixedWindow } from '../src/three/assets/windows.ts'
 
@@ -91,4 +92,31 @@ test('reversed rooms, raised levels, short walls, ceiling and capped section', (
   const cut = buildHome(p, { cutHeight: 1.3, ceiling: true })
   assert.ok(Math.abs(new Box3().setFromObject(cut).max.y - 4.3) < 1e-5)
   assert.ok(!cut.getObjectByName('Ceiling'))
+  disposeHome(raised)
+  disposeHome(cut)
+})
+
+test('a diagonal wall carries its opening, local swing and world transform together', () => {
+  const diagonal = {
+    ...plan, rooms: [],
+    levels: [{ ...plan.levels[0], elevation_m: 2.5 }],
+    walls: [{ ...plan.walls[0], start: { x: 2, y: 1 }, end: { x: 5, y: 5 } }],
+    openings: [{ ...plan.openings[0], position_m: 2.5, swing_side: 'left' }],
+  }
+  const model = buildHome(diagonal, { style: warmWood, wireframe: true })
+  model.updateMatrixWorld()
+  const door = model.getObjectByName('d_main')
+  const center = new Vector3(3.5, 2.5, 3)
+  assert.ok(door.getWorldPosition(new Vector3()).distanceTo(center) < 1e-6)
+  const right = new Vector3(-0.8, 0, 0.6)
+  const leaf = new Box3().setFromObject(door.children.find(m => m.material.map))
+  assert.ok(leaf.getCenter(new Vector3()).sub(center).dot(right) < 0)
+  const ray = new Raycaster(center.clone().setY(3.5).sub(right), right)
+  const mesh = model.getObjectByName('Walls')
+  assert.equal(ray.intersectObject(mesh).length, 0)
+  ray.ray.origin.y = 4.7
+  assert.equal(ray.intersectObject(mesh).length, 1)
+  assert.equal(mesh.material.wireframe, true)
+  assert.equal(walls.material.wireframe, false)
+  disposeHome(model)
 })

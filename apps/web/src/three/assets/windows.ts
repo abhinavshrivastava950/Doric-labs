@@ -16,7 +16,7 @@ function windowUnit(kind: 'fixed' | 'casement' | 'sliding' | 'ventilator',
   }
 
   frame(0, 0, w, h, rim, depth)
-  box(m.trim, w + 0.08, rim * 0.7, t + 0.092, 0, -rim * 0.35, 0)
+  box(m.trim, w + 0.08, rim * 0.7, t + 0.092, 0, -rim * 0.23, 0)
   if (kind === 'ventilator') {
     const count = Math.max(2, Math.ceil(height / 0.08))
     const step = height / count

@@ -26,8 +26,12 @@ export const warmWood: StylePreset = {
 
 // Deterministic, tileable albedo. Floor UVs are measured in metres. Door
 // parts use a single sheet of vertical grain in the unit box UV space.
-function surface(kind: 'oak' | 'veneer' | 'stone') {
-  const size = kind === 'oak' ? 1024 : 512
+type Finish = 'oak' | 'veneer' | 'stone'
+const samples = new Map<Finish, Uint8Array>()
+
+function albedo(kind: Finish, size: number) {
+  const cached = samples.get(kind)
+  if (cached) return cached.slice()
   const pixels = new Uint8Array(size * size * 4)
   let seed = 137
   function random() {
@@ -60,7 +64,13 @@ function surface(kind: 'oak' | 'veneer' | 'stone') {
       pixels[i + 3] = 255
     }
   }
-  const map = new DataTexture(pixels, size, size)
+  samples.set(kind, pixels.slice())
+  return pixels
+}
+
+function surface(kind: Finish) {
+  const size = kind === 'oak' ? 1024 : 512
+  const map = new DataTexture(albedo(kind, size), size, size)
   map.colorSpace = SRGBColorSpace
   map.wrapS = map.wrapT = RepeatWrapping
   if (kind === 'oak') map.repeat.set(1 / 3.6, 1 / 2.88)
@@ -76,7 +86,9 @@ function surface(kind: 'oak' | 'veneer' | 'stone') {
 export function createMaterials(style: StylePreset = modern) {
   const solid = (color: string, roughness = 0.78, metalness = 0) =>
     new MeshStandardMaterial({ color, roughness, metalness })
-  let veneer: MeshStandardMaterial | undefined, planks: MeshStandardMaterial | undefined, tiles: MeshStandardMaterial | undefined
+  let veneer: MeshStandardMaterial | undefined
+  let planks: MeshStandardMaterial | undefined
+  let tiles: MeshStandardMaterial | undefined
   return {
     wall: solid(style.wall),
     ceiling: solid(style.wall),
