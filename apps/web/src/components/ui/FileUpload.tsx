@@ -9,28 +9,31 @@ interface FileUploadProps {
   accept?: Record<string, string[]>
 }
 
-export function FileUpload({ 
-  onFileSelect, 
+export function FileUpload({
+  onFileSelect,
   isLoading = false,
   accept = {
     'image/*': ['.png', '.jpg', '.jpeg', '.webp'],
-  }
+  },
 }: FileUploadProps) {
   const [preview, setPreview] = useState<string | null>(null)
   const [fileName, setFileName] = useState<string | null>(null)
 
-  const onDrop = useCallback((acceptedFiles: File[]) => {
-    const file = acceptedFiles[0]
-    if (file) {
-      setFileName(file.name)
-      const reader = new FileReader()
-      reader.onload = () => {
-        setPreview(reader.result as string)
+  const onDrop = useCallback(
+    (acceptedFiles: File[]) => {
+      const file = acceptedFiles[0]
+      if (file) {
+        setFileName(file.name)
+        const reader = new FileReader()
+        reader.onload = () => {
+          setPreview(reader.result as string)
+        }
+        reader.readAsDataURL(file)
+        onFileSelect(file)
       }
-      reader.readAsDataURL(file)
-      onFileSelect(file)
-    }
-  }, [onFileSelect])
+    },
+    [onFileSelect],
+  )
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
@@ -47,23 +50,20 @@ export function FileUpload({
 
   return (
     <div
-      {...getRootProps()}
+      {...getRootProps({ role: 'button', 'aria-label': 'Choose floor plan' })}
       className={cn(
         'dropzone relative',
         isDragActive && 'dropzone-active',
-        isLoading && 'opacity-50 cursor-not-allowed'
+        isLoading && 'opacity-50 cursor-not-allowed',
       )}
     >
       <input {...getInputProps()} />
-      
+
       {preview ? (
         <div className="relative">
-          <img 
-            src={preview} 
-            alt="Preview" 
-            className="max-h-64 mx-auto rounded-lg shadow-md"
-          />
+          <img src={preview} alt="Preview" className="max-h-64 mx-auto rounded-lg shadow-md" />
           <button
+            aria-label="Clear preview"
             onClick={clearPreview}
             className="absolute top-2 right-2 p-1 bg-destructive text-destructive-foreground rounded-full hover:bg-destructive/90"
           >
@@ -72,22 +72,22 @@ export function FileUpload({
           <p className="mt-3 text-sm text-muted-foreground">{fileName}</p>
         </div>
       ) : (
-        <div className="flex flex-col items-center gap-4">
-          <div className="p-4 bg-primary/10 rounded-full">
+        <div className="flex flex-col items-center gap-5">
+          {isDragActive ? (
+            <FileImage size={38} strokeWidth={1.2} />
+          ) : (
+            <Upload size={38} strokeWidth={1.2} />
+          )}
+          <p>
             {isDragActive ? (
-              <FileImage className="w-8 h-8 text-primary" />
+              'Drop your plan here'
             ) : (
-              <Upload className="w-8 h-8 text-primary" />
+              <>
+                Drag your plan here or <span className="underline">browse files</span>
+              </>
             )}
-          </div>
-          <div>
-            <p className="text-lg font-medium text-foreground">
-              {isDragActive ? 'Drop your floor plan here' : 'Upload Floor Plan'}
-            </p>
-            <p className="text-sm text-muted-foreground mt-1">
-              Drag & drop or click to select (PNG, JPG, WebP)
-            </p>
-          </div>
+          </p>
+          <span className="notation">PNG &nbsp; / &nbsp; JPG &nbsp; / &nbsp; WebP</span>
         </div>
       )}
     </div>

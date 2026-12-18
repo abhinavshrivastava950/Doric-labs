@@ -2,9 +2,44 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Doric Labs — 2D plans to 3D homes</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta name="theme-color" content="#faf9f4" />
+    <link
+      rel="preload"
+      as="image"
+      imagesrcset="/assets/courtyard-small.webp 864w, /assets/courtyard.webp 1560w"
+      imagesizes="(max-width: 760px) 100vw, 60vw"
+      fetchpriority="high"
+    />
+    <title>Doric Labs — Turn your 2D floor plan into a 3D home</title>
+    <meta
+      name="description"
+      content="Upload a 2D home plan. Walk through your home in 3D, in seconds. Explore rooms, doors and windows with Doric Labs, right in your browser."
+    />
+    <meta property="og:title" content="Doric Labs — From plan to home" />
+    <meta
+      property="og:description"
+      content="Upload a 2D home plan. Walk through your home in 3D, in seconds."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://doriclabs.tech/" />
+    <meta property="og:image" content="https://doriclabs.tech/courtyard-study.png" />
+    <meta property="og:image:alt" content="An ink floor plan rising into a sunlit courtyard house." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Doric Labs — From plan to home" />
+    <meta
+      name="twitter:description"
+      content="Upload a 2D home plan. Walk through your home in 3D, in seconds."
+    />
+    <meta name="twitter:image" content="https://doriclabs.tech/courtyard-study.png" />
   </head>
   <body>
     <div id="root"></div>

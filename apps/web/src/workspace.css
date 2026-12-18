@@ -1,0 +1,222 @@
+.workspace-head {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  min-height: var(--spacing-header);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.workspace-head .wordmark {
+  margin-right: auto;
+}
+.workspace-head button,
+.workspace-head > a:not(.wordmark),
+.account summary {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.workspace-head button:hover,
+.account summary:hover,
+.workspace-head [aria-expanded='true'],
+.workspace-head > a:hover {
+  color: var(--color-accent);
+}
+.account {
+  position: relative;
+}
+.account summary {
+  list-style: none;
+}
+.account summary::-webkit-details-marker {
+  display: none;
+}
+.account b {
+  background: var(--color-foreground);
+  color: var(--color-card);
+  border-radius: 50%;
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+}
+.account div {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  top: calc(100% + 0.8rem);
+  min-width: 13rem;
+  max-width: 80vw;
+  padding: 1rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 1rem 2rem #403a2c12;
+}
+.account p {
+  color: var(--color-muted-foreground);
+  margin-bottom: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.account span {
+  max-width: 18vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sign-in,
+.upload-area {
+  min-height: calc(95svh - var(--spacing-header));
+  display: grid;
+  align-items: center;
+  grid-template-columns: 42fr 58fr;
+  gap: 7vw;
+  padding: 4rem 4vw;
+}
+.workspace h1 {
+  font: 400 clamp(3.5rem, 5.1vw, 7rem)/1 var(--font-display);
+  letter-spacing: -0.04em;
+  margin-bottom: 1.25rem;
+}
+.workspace h1 em,
+.workspace .notation,
+.projects button:hover,
+.workspace [role='alert'] {
+  color: var(--color-accent);
+}
+.workspace [role='alert'] {
+  margin-top: 1rem;
+}
+.sign-in > div {
+  max-width: 28rem;
+  width: 100%;
+  justify-self: center;
+}
+.sign-in p,
+.upload-area h1 + p,
+.projects {
+  color: var(--color-muted-foreground);
+  line-height: 1.65;
+}
+.sign-in p button {
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+.sign-in form {
+  margin-block: 2rem 1.4rem;
+}
+.sign-in label {
+  display: block;
+  font-size: 0.89rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+}
+.sign-in input {
+  display: block;
+  width: 100%;
+  margin-top: 0.48rem;
+  padding: 0.89rem 1rem;
+  font-size: 1rem;
+  font-weight: 450;
+  background: var(--color-card);
+  border: 1px solid var(--color-input);
+  border-radius: var(--radius-panel);
+}
+.sign-in input:focus {
+  outline-offset: 1px;
+}
+.sign-in .app-link {
+  width: 100%;
+  margin-top: 0.7rem;
+}
+.sign-in figcaption {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+.projects {
+  margin-block: 1.75rem;
+  font-size: 0.925rem;
+  max-height: 20rem;
+  overflow-y: auto;
+}
+.projects h2 {
+  margin-bottom: 1rem;
+}
+.projects > div {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--color-border);
+}
+.projects button {
+  text-align: left;
+  padding: 1rem;
+}
+.projects small {
+  display: block;
+}
+.upload-area {
+  grid-template-columns: 1fr 1fr;
+}
+.upload-area h1 {
+  font-size: clamp(4rem, 7vw, 9rem);
+  margin-top: 2rem;
+  max-width: 7em;
+}
+.upload-area h1 + p {
+  font-size: var(--text-copy);
+  max-width: 34ch;
+}
+.dropzone {
+  padding: 3rem 1.5rem;
+  min-height: clamp(18rem, 32vw, 36rem);
+  background: var(--color-muted) url('/grain.svg');
+  border: 1px dashed var(--color-input);
+  border-radius: var(--radius-panel);
+  cursor: pointer;
+  text-align: center;
+  display: grid;
+  place-items: center;
+  overflow-wrap: anywhere;
+  transition: background 0.3s;
+}
+.dropzone svg {
+  color: var(--color-accent);
+}
+.dropzone button svg {
+  color: inherit;
+}
+.dropzone:hover,
+.dropzone-active {
+  background-color: var(--color-card);
+  border-color: var(--color-accent);
+}
+@media (max-width: 800px) {
+  .workspace-head {
+    gap: 0.9rem;
+    font-size: 0.8rem;
+  }
+  .account span,
+  .workspace-head button span,
+  .workspace-head button[aria-expanded] svg,
+  .account summary svg {
+    display: none;
+  }
+  .sign-in,
+  .upload-area {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding: 3.35rem 0;
+  }
+  .sign-in figure {
+    max-width: 26rem;
+    justify-self: center;
+  }
+  .upload-area h1 {
+    margin-top: 1rem;
+  }
+  .workspace-head .wordmark {
+    font-size: 1.45rem;
+  }
+}
