@@ -51,6 +51,3 @@ npm run dev        # http://localhost:5173, proxies /api to :8000
 - Code: MIT (see `LICENSE`).
 - Training data and model weights must allow commercial use. **No CubiCasa5K weights (CC BY-NC) and no AGPL detectors.**
 - 3D textures: CC0 only (Poly Haven, ambientCG).
-
-## Credits
-Doric Labs grew out of **Structura**, built by Mayank Sahu, Abhinav Shrivastava and Rishikant Kushwaha at IIIT Naya Raipur for the Technovate hackathon ([original repo](https://github.com/msnotfound/structura)).
