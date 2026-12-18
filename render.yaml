@@ -1,0 +1,19 @@
+# render.yaml - Render deployment for the Doric Labs API (services/api)
+services:
+  - type: web
+    name: doriclabs-api
+    runtime: python
+    rootDir: services/api
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GOOGLE_AI_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: MOCK_MODE
+        value: "false"
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+    autoDeploy: false
+    healthCheckPath: /health

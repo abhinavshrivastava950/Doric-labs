@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doriclabs.tech/schemas/planjson/1.0.0",
+  "title": "PlanJSON",
+  "description": "A floor plan as structured data. This is the contract between plan parsing (services/api) and the 3D builder (apps/web). Units are meters. Plan space: x points right and y points down the page, matching image coordinates. The 3D builder maps plan (x, y) to three.js (x, elevation, y) with Y up.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "units", "source", "levels", "walls", "openings", "rooms", "meta"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string" },
+    "units": { "const": "m" },
+
+    "source": {
+      "description": "Where the plan came from and how scale was determined.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pixels_per_meter", "scale_method", "scale_confidence"],
+      "properties": {
+        "image_width_px": { "type": "integer", "minimum": 1 },
+        "image_height_px": { "type": "integer", "minimum": 1 },
+        "pixels_per_meter": { "type": "number", "exclusiveMinimum": 0 },
+        "scale_method": { "enum": ["dimension_text", "door_width", "room_dimensions", "user", "default"] },
+        "scale_confidence": { "$ref": "#/$defs/confidence" }
+      }
+    },
+
+    "levels": {
+      "description": "Building floors. v1 plans have exactly one level; the array exists so multi-floor (Pro) needs no schema change.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "elevation_m", "height_m"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string" },
+          "elevation_m": { "type": "number", "description": "Top of this level's floor slab above ground." },
+          "height_m": { "type": "number", "exclusiveMinimum": 0, "description": "Floor-to-ceiling height. Default 2.8." },
+          "slab_thickness_m": { "type": "number", "minimum": 0, "default": 0.15 }
+        }
+      }
+    },
+
+    "walls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "level_id", "start", "end", "thickness_m", "kind"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "level_id": { "$ref": "#/$defs/id" },
+          "start": { "$ref": "#/$defs/point" },
+          "end": { "$ref": "#/$defs/point" },
+          "thickness_m": { "type": "number", "exclusiveMinimum": 0, "description": "Total thickness, centered on the start-end line." },
+          "height_m": { "type": ["number", "null"], "exclusiveMinimum": 0, "description": "null means the full level height." },
+          "kind": { "enum": ["exterior", "interior", "partition"] },
+          "confidence": { "$ref": "#/$defs/confidence" }
+        }
+      }
+    },
+
+    "openings": {
+      "description": "Doors, windows and plain openings. Each sits in exactly one wall.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "wall_id", "type", "position_m", "width_m", "height_m"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "wall_id": { "$ref": "#/$defs/id" },
+          "type": { "enum": ["door", "window", "opening"] },
+          "subtype": {
+            "enum": ["single", "double", "sliding", "folding", "pocket", "casement", "fixed", "ventilator", "french", "arch"],
+            "description": "Picks the asset from the library. Omitted means the builder chooses the default for the type."
+          },
+          "position_m": { "type": "number", "minimum": 0, "description": "Distance along the wall from wall.start to the opening's center." },
+          "width_m": { "type": "number", "exclusiveMinimum": 0 },
+          "height_m": { "type": "number", "exclusiveMinimum": 0 },
+          "sill_m": { "type": "number", "minimum": 0, "description": "Bottom of the opening above the floor. 0 for doors; about 0.9 for windows." },
+          "hinge": { "enum": ["start", "end"], "description": "Doors: the jamb (nearer wall.start or wall.end) the leaf hinges on." },
+          "swing_side": { "enum": ["left", "right"], "description": "Doors: the side the leaf opens into, as seen on the plan from above while facing from wall.start toward wall.end. With y pointing down the page, 'right' of a wall running in +x is the +y side." },
+          "confidence": { "$ref": "#/$defs/confidence" }
+        }
+      }
+    },
+
+    "rooms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "level_id", "type", "polygon"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "level_id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string", "description": "Label as written on the plan, e.g. 'Master Bedroom'." },
+          "type": {
+            "enum": ["living", "bedroom", "kitchen", "dining", "bathroom", "toilet", "hall", "hallway", "foyer", "study",
+                     "pooja", "staircase", "balcony", "closet", "utility", "laundry", "garage", "great_room", "other"]
+          },
+          "polygon": {
+            "description": "Room outline along the inner wall faces, not closed (the last point does not repeat the first). Either winding is allowed; the builder normalizes it.",
+            "type": "array",
+            "minItems": 3,
+            "items": { "$ref": "#/$defs/point" }
+          },
+          "area_m2": { "type": "number", "minimum": 0 },
+          "confidence": { "$ref": "#/$defs/confidence" }
+        }
+      }
+    },
+
+    "stairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "level_id", "type", "polygon"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "level_id": { "$ref": "#/$defs/id" },
+          "type": { "enum": ["straight", "l_shaped", "u_shaped", "spiral"] },
+          "polygon": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/point" } },
+          "up_direction": { "$ref": "#/$defs/point", "description": "Unit vector in plan space pointing up the first flight." }
+        }
+      }
+    },
+
+    "annotations": {
+      "description": "Text found on the plan (room names, dimensions). Used by the 2D fix editor and debugging; ignored by the 3D builder.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "position"],
+        "properties": {
+          "text": { "type": "string" },
+          "position": { "$ref": "#/$defs/point" },
+          "kind": { "enum": ["room_name", "dimension", "other"] }
+        }
+      }
+    },
+
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created_at", "pipeline_version"],
+      "properties": {
+        "created_at": { "type": "string", "format": "date-time" },
+        "pipeline_version": { "type": "string" },
+        "llm_calls": { "type": "integer", "minimum": 0, "description": "Number of LLM/VLM calls used to produce this plan. Target average < 0.3." },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+
+  "$defs": {
+    "id": { "type": "string", "minLength": 1 },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+    },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+  }
+}
