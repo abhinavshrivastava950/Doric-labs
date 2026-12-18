@@ -16,7 +16,10 @@ Given a PlanJSON, build a **beautiful, correct 3D home** in the browser with no 
 2. **`apps/web/src/three/assets/`**: parametric generators (code, not downloaded models) for each door and window subtype above. Each one takes `width`, `height` and `thickness` and returns a `THREE.Group` with its origin at the bottom-center of the opening.
 3. **Materials:** a `StylePreset` type plus 2 presets to start, **Modern** (white walls, light oak floor, black window frames) and **Warm Wood**. Use PBR materials; textures from CC0 sources only, logged in `public/assets/LICENSES.md`.
 4. **Types:** `apps/web/src/three/planjson.ts` holds TypeScript types matching `packages/plan-schema/planjson.schema.json` exactly, plus a tiny runtime guard. Don't change the schema.
-5. **Dev page `/dev/builder`:** loads `packages/plan-schema/examples/simple-house.json` (copy it into `apps/web/public/examples/` during build, or import it). It renders the house with orbit controls, a soft sun with shadows, and toggles for ceiling, roof cutaway, style preset and wireframe. Leave the existing app screens alone.
+5. **Dev page as a separate Vite entry:** `apps/web/dev-builder.html` + `apps/web/src/dev/builder-main.tsx`, opened at `http://localhost:5173/dev-builder.html`. Add it to `build.rollupOptions.input` in `vite.config.ts`.
+   - It loads `packages/plan-schema/examples/simple-house.json` (import it, or copy it into `apps/web/public/examples/`).
+   - It renders the house with orbit controls, a soft sun with shadows, and toggles for ceiling, roof cutaway, style preset and wireframe.
+   - **Don't edit `src/main.tsx`, `src/App.tsx`, `src/index.css` or `index.html`.** Another agent is redesigning the site in those files in parallel, on its own branch.
 
 ## Quality bar
 - The 10 openings in `simple-house.json` appear exactly where the plan puts them, at the right sill heights, and doors swing into the correct rooms.
