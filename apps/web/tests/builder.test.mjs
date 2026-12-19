@@ -4,6 +4,8 @@ import { Box3, Matrix4, Raycaster, Vector3 } from 'three'
 import plan from '../../../packages/plan-schema/examples/simple-house.json' with { type: 'json' }
 import { isPlanJSON } from '../src/three/planjson.ts'
 import { buildHome, disposeHome } from '../src/three/builder/index.ts'
+import { section } from '../src/three/builder/section.ts'
+import { createLayers } from '../src/three/viewer/layers.ts'
 import { indianPresets } from '../src/three/presets/index.ts'
 
 const home = buildHome(plan)
@@ -65,7 +67,8 @@ test('catalog doors fit the rough opening and swing from the specified jamb', ()
     assert.ok(Math.abs(leaf.userData.door.opening[0] * leaf.scale.x - opening.width_m) < 1e-6)
     const bounds = new Box3().setFromObject(unit)
     assert.ok(bounds.max.z - unit.position.z > 0.3)
-    assert.ok(unit.position.z - bounds.min.z < 0.1)
+    const wall = plan.walls.find(w => w.id === opening.wall_id)
+    assert.ok(Math.abs(unit.position.z - bounds.min.z - wall.thickness_m / 2) < 1e-5)
   }
   assert.ok(home.getObjectByName('d_bath').getObjectByName('PVC'))
 })
@@ -281,4 +284,124 @@ test('a diagonal wall carries its opening, local swing and world transform toget
   assert.equal(mesh.material.wireframe, true)
   assert.equal(walls.material.wireframe, false)
   disposeHome(model)
+})
+
+test('finish textures outlive individual homes and wireframe remains local', () => {
+  const first = buildHome(plan)
+  const second = buildHome(plan, { wireframe: true })
+  const a = first.getObjectByName('r_living').material
+  const b = second.getObjectByName('r_living').material
+  assert.notEqual(a, b)
+  assert.equal(a.map, b.map)
+  assert.notEqual(a.aoMap, b.aoMap)
+  assert.equal(a.wireframe, false)
+  assert.equal(b.wireframe, true)
+  const maps = new Set()
+  first.traverse(mesh => {
+    if (mesh.material?.map) maps.add(mesh.material.map)
+    if (mesh.material?.bumpMap) maps.add(mesh.material.bumpMap)
+  })
+  let count = 0
+  const record = () => count++
+  maps.forEach(map => map.addEventListener('dispose', record))
+  disposeHome(first)
+  disposeHome(second)
+  maps.forEach(map => map.removeEventListener('dispose', record))
+  assert.equal(count, 0)
+})
+
+test('layers reuse the house and clip relative to each storey', t => {
+  const p = structuredClone(plan)
+  p.levels.push({ ...p.levels[0], id: 'upper', elevation_m: 3 })
+  p.rooms.push({ ...p.rooms[0], id: 'upstairs', level_id: 'upper' })
+  p.walls.push({ ...p.walls[0], id: 'upper-wall', level_id: 'upper' })
+  const model = buildHome(p, { ceiling: true })
+  t.after(() => disposeHome(model))
+  const [low, high] = model.children
+  const lower = low.getObjectByName('Walls'), upper = high.getObjectByName('Walls')
+  const room = low.getObjectByName(p.rooms[0].id)
+  const upstairs = high.getObjectByName('upstairs')
+  assert.equal(lower.material, upper.material)
+  assert.equal(room.material.map, upstairs.material.map)
+  assert.notEqual(room.material.aoMap, upstairs.material.aoMap)
+  const original = lower.geometry
+  const update = createLayers(model, p, 'modern')
+  update({ ceiling: true })
+  assert.equal(low.getObjectByName('Ceiling').visible, true)
+  update({ wireframe: true, cutHeight: 1.3 })
+  assert.equal(low.getObjectByName('Ceiling').visible, false)
+  assert.equal(lower.material.wireframe, true)
+  assert.equal(lower.material.clipShadows, true)
+  assert.equal(lower.material.clippingPlanes[0].constant, 1.3)
+  assert.equal(upper.material.clippingPlanes[0].constant, 4.3)
+  const cap = low.getObjectByName('Masonry')
+  assert.ok(cap.geometry.attributes.position.count > 0)
+  update({})
+  assert.equal(cap.parent.visible, false)
+  assert.equal(lower.material.clippingPlanes, null)
+  assert.equal(lower.material.wireframe, false)
+  update({ cutHeight: 1.3 })
+  assert.equal(low.getObjectByName('Masonry'), cap)
+  assert.equal(lower.geometry, original)
+})
+
+test('frames span the wall while shutter thickness and pull projection stay constant', () => {
+  for (const width_m of [0.6, 0.9, 1.2]) for (const subtype of ['single', 'double']) {
+    const walls = [0.115, 0.23].map((thickness_m, i) => ({
+      ...plan.walls[0], id: 'wall' + i, start: { x: 0, y: i * 4 }, end: { x: 6, y: i * 4 }, thickness_m,
+    }))
+    const openings = walls.map((wall, i) => ({
+      ...plan.openings[0], id: 'door' + i, wall_id: wall.id, position_m: 3,
+      width_m, subtype, hinge: 'start', swing_side: 'right',
+    }))
+    const model = buildHome({ ...plan, rooms: [], walls, openings })
+    model.updateMatrixWorld()
+    for (const [i, wall] of walls.entries()) {
+      const door = model.getObjectByName(openings[i].id)
+      const depth = wall.thickness_m
+      const center = door.position.clone().setY(2.07)
+      for (const sign of [-1, 1]) {
+        const normal = new Vector3(0, 0, sign)
+        const hits = new Raycaster(center.clone().add(normal), normal.clone().negate()).intersectObject(door)
+        assert.ok(Math.abs(hits[0].distance - (1 - depth / 2)) < 1e-5)
+      }
+      for (const leaf of door.children) {
+        const w = (width_m - 0.144) / door.children.length
+        const side = leaf.userData.params.hinge === 'start' ? 1 : -1
+        const along = new Vector3(side * Math.sqrt(3) / 2, 0, 0.5)
+        const normal = new Vector3(-side * 0.5, 0, Math.sqrt(3) / 2)
+        const pivot = leaf.getWorldPosition(new Vector3()).add(new Vector3(-side * w / 2, 1.05, depth / 2))
+        function face(offset, sign, name) {
+          const point = pivot.clone().addScaledVector(along, offset)
+          const ray = new Raycaster(point.addScaledVector(normal, sign * 0.2), normal.clone().multiplyScalar(-sign))
+          return sign * (0.2 - ray.intersectObject(leaf).find(hit => hit.object.name === name).distance)
+        }
+        assert.ok(Math.abs(face(w / 2, 1, 'wood') - face(w / 2, -1, 'wood') - 0.042) < 1e-5)
+        assert.ok(Math.abs(face(w - 0.079, 1, 'ms') - 0.069) < 1e-5)
+      }
+    }
+    disposeHome(model)
+  }
+})
+
+test('a static section disposes the geometry it replaces', t => {
+  const model = buildHome(plan)
+  t.after(() => disposeHome(model))
+  const door = model.getObjectByName('d_main')
+  const hardware = door.children[0].children.find(mesh => mesh.name === 'ms' && !mesh.isInstancedMesh)
+  const original = hardware.geometry
+  let disposed = 0
+  original.addEventListener('dispose', () => disposed++)
+  section(door, 1.3)
+  assert.notEqual(hardware.geometry, original)
+  assert.equal(disposed, 1)
+})
+
+test('freestanding exterior walls use the exterior finish on both long faces', t => {
+  const model = buildHome({ ...plan, walls: [plan.walls[0]], rooms: [], openings: [] })
+  t.after(() => disposeHome(model))
+  for (const sign of [-1, 1]) {
+    const ray = new Raycaster(new Vector3(1, 1, sign), new Vector3(0, 0, -sign))
+    assert.equal(ray.intersectObject(model)[0].object.material.name, 'exterior')
+  }
 })
