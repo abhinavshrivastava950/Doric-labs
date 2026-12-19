@@ -1,68 +1,309 @@
-/* The existing report panels and viewer use a dark palette and inline colors.
-   Keep that contrast local to the analysis view. */
-.analysis-results {
-  --color-background: #050d1a;
-  --color-card: #0c1628;
-  --color-foreground: #e2eaf7;
-  --color-muted-foreground: #a1b5ca;
-  --color-muted: #0f1e35;
-  --color-primary: #60a5fa;
-  --color-secondary: #1e3a5f;
-  --color-secondary-foreground: #93c5fd;
-  --color-border: #ffffff20;
-  background: var(--color-background);
-  color: var(--color-foreground);
-  padding: 1rem;
-  margin-block: 1.75rem;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(350px, 30%);
+.project {
+  padding-block: clamp(1.65rem, 3vw, 3.5rem) 4rem;
+  overflow-wrap: anywhere;
+}
+.project-title,
+.project-downloads,
+.model-finishes,
+.model button,
+.schedule-switch,
+.findings :is(p, li) {
+  display: flex;
+  align-items: center;
+}
+.project-title {
+  justify-content: space-between;
   gap: 1.25rem;
+  margin-bottom: clamp(1.5rem, 2.4vw, 2.8rem);
+}
+.workspace .project h1 {
+  font-size: clamp(2.4rem, 3.6vw, 4.8rem);
+  margin: 0.6rem 0 0;
+  text-wrap: balance;
+}
+.project-downloads {
+  flex: none;
+  gap: 0.7rem;
+}
+.project-downloads .app-link {
+  gap: 0.65rem;
+  min-height: 2.8rem;
+  padding: 0 1.15rem;
+  font-size: 0.825rem;
+}
+.project-downloads .app-link:disabled {
+  opacity: 0.65;
+}
+.project [role='alert'] {
+  margin-bottom: 1rem;
+}
+.project-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(22rem, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 3.2vw, 4rem);
+}
+.model {
+  position: sticky;
+  top: 1.25rem;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-panel);
-}
-.analysis-results .card {
   background: var(--color-card);
-  border: 1px solid var(--color-border);
-  border-radius: 0.8rem;
 }
-.analysis-results .input {
-  background: #ffffff10;
-  border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
-  width: 100%;
-  padding-inline: 0.75rem;
-}
-.analysis-results .canvas-container {
-  width: 100%;
-  height: 100%;
+.model-stage {
   position: relative;
-}
-.analysis-results .doric-table {
-  width: 100%;
-  border-collapse: collapse;
+  height: clamp(28rem, min(43vw, 100svh - 21rem), 50rem);
+  overflow: hidden;
+  padding-block: 1rem 3rem;
+  background: #efede6;
   font-size: 0.8rem;
 }
-.analysis-results .doric-table :is(td, th) {
-  text-align: left;
-  padding: 0.45rem 0.65rem;
+.model canvas {
+  background-color: #efede6;
+  cursor: grab;
+}
+.model canvas:active {
+  cursor: grabbing;
+}
+.model button {
+  justify-content: center;
+  gap: 0.48rem;
+  min-height: 2.3rem;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-control);
+  font-weight: 600;
+}
+.model button svg {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 1.65;
+}
+.model-camera,
+.model-layers,
+.model .model-reset {
+  display: flex;
+  position: absolute;
+  padding: 3px;
+  background: var(--color-card);
+  border: 1px solid #322e211a;
+  box-shadow: 0 2px 8px #322e210a;
+  border-radius: var(--radius-control);
+}
+.model-camera {
+  top: 1rem;
+  left: 1rem;
+}
+.model .model-reset {
+  top: 1rem;
+  right: 1rem;
+  height: 2.8rem;
+  width: 2.8rem;
+}
+.model-layers {
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.model button:hover {
+  background: var(--color-secondary);
+}
+.model-stage [aria-pressed='true'] {
+  color: var(--color-card);
+  background: var(--color-foreground);
+}
+.model-stage [aria-pressed='true']:hover {
+  background: var(--color-accent);
+}
+.model-finishes {
+  gap: 0.4rem;
+  padding: 0.95rem 1.25rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.85rem;
+}
+.model-finishes .notation {
+  margin-right: 0.65rem;
+}
+.model-finishes button {
+  text-transform: capitalize;
+  border: 1px solid transparent;
+  min-height: 2.5rem;
+}
+.model-finishes [aria-pressed='true'] {
+  border-color: currentColor;
+}
+.swatch {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border-bottom: 0.55rem solid;
+  transform: rotate(-45deg);
+  outline: 1px solid #0002;
+}
+.schedules {
+  font-size: clamp(0.84rem, 1vw, 1rem);
+  font-variant-numeric: tabular-nums;
+}
+.schedule-switch {
+  gap: 1.5rem;
   border-bottom: 1px solid var(--color-border);
 }
-.analysis-results .doric-table th {
+.schedule-switch button,
+.findings h2 {
+  font: 400 clamp(1.85rem, 2.3vw, 2.75rem)/1.15 var(--font-display);
+  letter-spacing: -0.025em;
+}
+.schedule-switch button {
   color: var(--color-muted-foreground);
-  font-size: 0.7rem;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding-bottom: 0.75rem;
+}
+.schedule-switch span {
+  font: 0.8rem var(--font-mono);
+  vertical-align: super;
+}
+.schedule-switch button[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  color: var(--color-foreground);
+}
+.schedule-switch button:hover,
+.schedule-switch button[aria-pressed='true'] span {
+  color: var(--color-accent);
+}
+.schedules table {
+  width: 100%;
+  text-align: left;
+}
+.schedules :is(th, td) {
+  padding: 0.85rem 0.5rem 0.85rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 500;
+}
+.schedules th {
+  font-weight: 650;
+}
+.schedules tbody th::first-letter {
   text-transform: uppercase;
 }
-.analysis-results .doric-table tr {
-  cursor: pointer;
+.schedules :is(th, td):last-child {
+  padding-right: 0;
+  text-align: right;
 }
-.analysis-results .doric-table tr:hover {
-  background: #ffffff08;
+.schedules thead th {
+  padding-block: 1.2rem 0.65rem;
+  color: var(--color-muted-foreground);
+  font: 500 var(--text-label)/1.4 var(--font-mono);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
 }
-.analysis-results .doric-table tr.selected {
-  background: #3b82f61a;
+.schedules td:not(:nth-child(2)),
+.schedules table[aria-label='Room schedule'] td {
+  white-space: nowrap;
+}
+.schedules small {
+  display: block;
+  margin-top: 0.12rem;
+  font-size: 0.88em;
+  color: var(--color-muted-foreground);
+}
+.schedules tfoot :is(th, td) {
+  font-weight: 700;
+  border-bottom: 0;
+}
+.schedule-empty,
+.findings {
+  padding-block: 1.5rem;
+}
+.findings {
+  border-top: 1px solid var(--color-foreground);
+}
+.findings :is(p, li) {
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+  line-height: 1.55;
+  color: var(--color-muted-foreground);
+}
+.findings svg {
+  margin-top: 0.15rem;
+  flex: none;
+  color: var(--color-accent);
+}
+.findings p svg {
+  color: #536754;
+}
+.unavailable,
+.model-empty {
+  display: grid;
+  gap: 1.5rem;
+  place-content: center;
+  justify-items: center;
+  min-height: 50svh;
+  text-align: center;
 }
 @media (max-width: 1000px) {
-  .analysis-results {
+  .project-title {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .project-layout {
     grid-template-columns: minmax(0, 1fr);
-    padding: 0.6rem;
+  }
+  .model {
+    position: static;
+  }
+  .model-stage {
+    height: clamp(24rem, 70vw, 36rem);
+  }
+}
+@media (max-width: 600px) {
+  .model-stage {
+    height: clamp(26rem, 85vw, 32rem);
+    padding-block: 3.25rem 4rem;
+  }
+  .workspace .project h1 {
+    font-size: 2.12rem;
+  }
+  .project-downloads {
+    gap: 0.5rem;
+    max-width: 100%;
+  }
+  .project-downloads .app-link {
+    padding: 0 0.85rem;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+  }
+  .model-finishes {
+    justify-content: space-evenly;
+    padding: 0.65rem 0.2rem;
+    gap: 0;
+    font-size: 0.76rem;
+  }
+  .model-finishes .notation {
+    display: none;
+  }
+  .model button {
+    gap: 0.38rem;
+    padding-inline: 0.55rem;
+  }
+  .model-layers button {
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.68rem;
+    width: clamp(4.6rem, 23vw, 6.5rem);
+    height: 2.9rem;
+  }
+  .schedules {
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 370px) {
+  .model-finishes button,
+  .project-downloads .app-link {
+    padding-inline: 0.42rem;
+    font-size: 0.73rem;
+  }
+  .schedules {
+    font-size: 0.74rem;
   }
 }

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo } from 'react'
-import { Canvas, useThree } from '@react-three/fiber'
+import { Canvas, useThree, type RootState } from '@react-three/fiber'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { NeutralToneMapping, Object3D, PCFShadowMap } from 'three'
 import type { PlanJSON } from '../planjson.ts'
@@ -58,18 +58,19 @@ function House({ plan, options }: { plan: PlanJSON; options: HomeOptions }) {
 }
 
 /** The 3D house for a plan: camera, sun, soft ground shadow and the built home. */
-export function HouseScene({ plan, options, view, reset }: {
+export function HouseScene({ plan, options, view, reset, onCreated }: {
   plan: PlanJSON
   options: HomeOptions
   view: View
   reset: number
+  onCreated?: (state: RootState) => void
 }) {
   const bounds = useMemo(() => planBounds(plan), [plan])
   const sunTarget = useMemo(() => new Object3D(), [])
   const k = bounds.size / 10
   const reach = 8 * Math.max(k, 1)
   return (
-    <Canvas orthographic frameloop="demand" dpr={[1, 1.75]} shadows={{ type: PCFShadowMap }}
+    <Canvas onCreated={onCreated} orthographic frameloop="demand" dpr={[1, 1.75]} shadows={{ type: PCFShadowMap }}
       gl={{ antialias: true, toneMapping: NeutralToneMapping }}
       fallback={<p>WebGL 2 is required to preview this house.</p>}>
       <Camera bounds={bounds} view={view} reset={reset} />

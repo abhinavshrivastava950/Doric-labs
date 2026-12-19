@@ -1,3 +1,5 @@
+import type { PlanJSON } from '../three/planjson'
+
 // Geometry types
 export interface Point2D {
   x: number
@@ -78,7 +80,7 @@ export interface GeometryResult {
   classified_walls: ClassifiedWall[]
   junctions: Junction[]
   rooms: Room[] | null
-  room_polygons?: any[]
+  room_polygons?: unknown[]
   structural_spines?: string[]
   structural_spine_ids?: string[]
   load_paths?: string[][]
@@ -87,7 +89,7 @@ export interface GeometryResult {
   total_wall_length_m?: number
   exterior_wall_length_m?: number
   interior_wall_length_m?: number
-  building_footprint?: any
+  building_footprint?: unknown
 }
 
 // Structural types
@@ -299,6 +301,7 @@ export interface FullReport {
 // Analysis result combining all
 export interface AnalysisResult {
   file_id: string
+  plan?: PlanJSON | null
   parse_result: ParseResult
   geometry_result: GeometryResult
   structural_result: StructuralAnalysisResult

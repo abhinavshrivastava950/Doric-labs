@@ -20,21 +20,4 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
-  {
-    // Legacy Structura UI, due for a rewrite in the Doric Labs redesign.
-    // Rules stay strict for all new code; remove files from this list as they are rewritten.
-    files: [
-      'src/components/panels/**',
-      'src/components/three/ThreeViewer.tsx',
-      'src/hooks/useAnalysis.ts',
-      'src/types/index.ts',
-    ],
-    rules: {
-      '@typescript-eslint/no-explicit-any': 'warn',
-      '@typescript-eslint/no-unused-vars': 'warn',
-      'react-hooks/static-components': 'warn',
-      'react-hooks/preserve-manual-memoization': 'warn',
-      'react-hooks/immutability': 'warn',
-    },
-  },
 ])
