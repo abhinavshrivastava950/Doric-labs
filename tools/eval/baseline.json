@@ -2,39 +2,39 @@
   "dataset": "indian-v1",
   "truth_sha256": "37fff6180913ef258625b1ea8818f1aa9e14c11d2458099cf3235ea8456fd9ff",
   "metrics": {
-    "wall_precision": 0.712387,
-    "wall_recall": 0.546171,
-    "wall_f1": 0.618303,
-    "room_precision": 0.127346,
-    "room_recall": 0.135714,
-    "room_f1": 0.131397,
-    "door_precision": 0.003738,
+    "wall_precision": 0.709503,
+    "wall_recall": 0.556771,
+    "wall_f1": 0.623926,
+    "room_precision": 0.128989,
+    "room_recall": 0.138571,
+    "room_f1": 0.133609,
+    "door_precision": 0.003683,
     "door_recall": 0.002857,
-    "door_f1": 0.003239,
-    "window_precision": 0.131054,
-    "window_recall": 0.076667,
-    "window_f1": 0.09674,
-    "ventilator_precision": 0.108108,
+    "door_f1": 0.003218,
+    "window_precision": 0.130194,
+    "window_recall": 0.078333,
+    "window_f1": 0.097815,
+    "ventilator_precision": 0.106667,
     "ventilator_recall": 0.08,
-    "ventilator_f1": 0.091954,
-    "wall_position_error_m": 0.042689,
-    "room_area_error": 0.318189,
-    "room_name_accuracy": 0.873684,
+    "ventilator_f1": 0.091429,
+    "wall_position_error_m": 0.04284,
+    "room_area_error": 0.325448,
+    "room_name_accuracy": 0.876289,
     "swing_accuracy": 0.0,
-    "scale_error": 0.212286,
+    "scale_error": 0.196892,
     "rooms_reachable": 0.0,
     "plans_connected": 0.0,
-    "parse_success": 0.97
+    "parse_success": 0.99
   },
   "support": {
     "plans": 100,
     "wall_truth": 7809.616,
-    "wall_hit": 4265.386,
+    "wall_hit": 4348.167,
     "room_truth": 700,
-    "room_hit": 95,
+    "room_hit": 97,
     "swing_total": 0,
     "connected": 0,
-    "failed": 3
+    "failed": 1
   },
   "confusion": {
     "door": {
@@ -46,17 +46,17 @@
     },
     "window": {
       "door": 1,
-      "window": 46,
+      "window": 47,
       "ventilator": 0,
       "opening": 0,
-      "none": 553
+      "none": 552
     },
     "ventilator": {
-      "door": 0,
+      "door": 1,
       "window": 2,
       "ventilator": 8,
       "opening": 0,
-      "none": 90
+      "none": 89
     },
     "opening": {
       "door": 0,
@@ -66,16 +66,14 @@
       "none": 0
     },
     "none": {
-      "door": 532,
-      "window": 303,
-      "ventilator": 66,
+      "door": 539,
+      "window": 312,
+      "ventilator": 67,
       "opening": 0,
       "none": 0
     }
   },
   "failures": {
-    "50": "ZeroDivisionError at pipeline.plan_text:scale_from_room_sizes",
-    "61": "ZeroDivisionError at pipeline.plan_text:scale_from_room_sizes",
     "93": "ValidationError at pipeline.cv_parser:_estimate_scale"
   }
 }
