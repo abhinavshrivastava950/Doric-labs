@@ -116,14 +116,14 @@ function App() {
         </button>
         {result && (
           <button
-            aria-label="New analysis"
+            aria-label="New project"
             onClick={() => {
               reset()
               fetchHistory()
             }}
           >
             <Plus size={18} />
-            <span>New analysis</span>
+            <span>New project</span>
           </button>
         )}
         <details className="account">
@@ -165,8 +165,8 @@ function App() {
           </section>
         )}
         {result ? (
-          <Suspense fallback={<p role="status">Opening analysis…</p>}>
-            <Results key={result.file_id} data={result} />
+          <Suspense fallback={<p role="status">Opening floor plan…</p>}>
+            <Results key={result.file_id} plan={result.plan} onReset={reset} />
           </Suspense>
         ) : (
           <div className="upload-area">
