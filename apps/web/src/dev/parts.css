@@ -1,0 +1,35 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #fbfaf7; color: #223b35; font: 14px 'Manrope Variable', sans-serif }
+main { width: min(95%, 1540px); margin: auto; padding-bottom: 60px }
+header, nav, .title { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap }
+header { border-bottom: 1px solid #c8cabb; padding: 17px 0 }
+strong { font-size: 20px; letter-spacing: -.045em }
+span, figcaption, small { font: 11px ui-monospace, Consolas, monospace }
+span { text-transform: uppercase; letter-spacing: .11em; color: #885436 }
+h1, h2 { font: 400 clamp(42px, 5vw, 74px)/1 'Instrument Serif', serif; margin: 0 }
+.title { padding: 35px 0 28px; align-items: end }
+p { font-size: 13px; margin: 0; color: #586760 }
+nav { justify-content: start; gap: 8px; padding-bottom: 20px }
+nav span { margin-left: auto }
+button { border: 1px solid #d5d6ca; border-radius: 3px; padding: 7px 16px; background: transparent; color: inherit; font: inherit; cursor: pointer }
+button:hover { border-color: currentColor }
+button[aria-pressed=true] { background: #223b35; color: #fff; border-color: #223b35 }
+.row { display: grid; grid-template-columns: minmax(155px, .63fr) repeat(3, minmax(0, 1fr)); gap: 10px; align-items: center }
+.heading { position: sticky; z-index: 1; top: 0; background: #fbfaf7; border-top: 1px solid #223b35; padding: 12px 0 }
+b { text-align: center; font-weight: 600 }
+section { padding: 10px 0; border-top: 1px solid #dadbd2 }
+h2 { font-size: clamp(23px, 2.15vw, 34px); margin: 10px 0 14px }
+small { font-size: 12px }
+figure { background: #f1efe9; margin: 0; text-align: center; overflow: hidden }
+canvas { display: block; width: 100%; height: clamp(200px, 18vw, 292px); cursor: grab }
+canvas:active { cursor: grabbing }
+figcaption { color: #606457; padding: 4px 0 12px; overflow-wrap: anywhere }
+@media (max-width: 800px) {
+  .row { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4px }
+  .heading span { display: none }
+  .label { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px }
+  canvas { height: 160px }
+  figcaption { font-size: 10px }
+  nav { gap: 4px }
+  button { padding: 6px }
+}
