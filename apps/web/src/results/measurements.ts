@@ -42,7 +42,8 @@ export function openingSchedule(openings: Opening[]) {
     const label = prefix === 'V' ? 'ventilator' : [subtype, type].filter(Boolean).join(' ')
     const mark = id.trim().toUpperCase()
     const supplied = mark[0] === prefix && /^[DWVO]\d*$/.test(mark) && occurrences.get(mark) === 1 ? mark : ''
-    const key = `${supplied}/${label}/${width_m}/${height_m}`
+    const size = `${Math.round(width_m * 1000)} × ${Math.round(height_m * 1000)}`
+    const key = `${supplied}/${label}/${size}`
     const existing = groups.get(key)
     if (existing) {
       existing.quantity++
@@ -50,10 +51,11 @@ export function openingSchedule(openings: Opening[]) {
       groups.set(key, {
         code: supplied || allocate(prefix),
         label: label[0].toUpperCase() + label.slice(1),
-        size: `${Math.round(width_m * 1000)} × ${Math.round(height_m * 1000)}`,
+        size,
         quantity: 1,
       })
     }
   }
-  return [...groups.values()].sort((a, b) => 'DWVO'.indexOf(a.code[0]) - 'DWVO'.indexOf(b.code[0]))
+  return [...groups.values()].sort((a, b) =>
+    'DWVO'.indexOf(a.code[0]) - 'DWVO'.indexOf(b.code[0]) || Number(a.code.slice(1)) - Number(b.code.slice(1)))
 }

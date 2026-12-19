@@ -4,6 +4,7 @@ import { FileUpload } from './components/ui/FileUpload'
 import { LoginPage } from './components/LoginPage'
 import { Wordmark } from './brand/Wordmark'
 import { useAnalysis } from './hooks/useAnalysis'
+import { projectStorage } from './editor/storage'
 import './workspace.css'
 
 const Results = lazy(() => import('./Results'))
@@ -65,20 +66,26 @@ function App() {
   }, [])
 
   const handleLogout = useCallback(() => {
+    reset()
+    setHistory([])
+    setShowHistory(false)
     localStorage.removeItem('auth_token')
     localStorage.removeItem('auth_user')
     setAuthToken(null)
     setAuthUser(null)
-  }, [])
+  }, [reset])
 
   const handleDeleteAnalysis = useCallback(async (fileId: string) => {
     try {
-      await fetch(`/api/analysis/${fileId}`, { method: 'DELETE' })
+      const response = await fetch(`/api/analysis/${fileId}`, { method: 'DELETE' })
+      if (!response.ok) throw new Error('Could not delete the project')
       setHistory((h) => h.filter((a) => a.file_id !== fileId))
-    } catch {
-      /* ignore */
+      if (result?.file_id === fileId) reset()
+      if (authUser) projectStorage(authUser.email, fileId).clear()
+    } catch (cause) {
+      console.error('Failed to delete analysis:', cause)
     }
-  }, [])
+  }, [authUser, reset, result?.file_id])
 
   const handleLoadAnalysis = useCallback(
     async (fileId: string) => {
@@ -166,7 +173,9 @@ function App() {
         )}
         {result ? (
           <Suspense fallback={<p role="status">Opening floor plan…</p>}>
-            <Results key={result.file_id} plan={result.plan} onReset={reset} />
+            <Results key={result.file_id} plan={result.plan} onReset={reset}
+              storage={authUser ? projectStorage(authUser.email, result.file_id) : undefined}
+              onSave={plan => loadFromData({ ...result, plan })} />
           </Suspense>
         ) : (
           <div className="upload-area">
