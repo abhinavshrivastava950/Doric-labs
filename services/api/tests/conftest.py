@@ -14,6 +14,7 @@ for key in ("GOOGLE_AI_API_KEY", "GROQ_API_KEY", "CEREBRAS_API_KEY"):
     os.environ[key] = ""
 
 sys.path.insert(0, str(API_DIR))
+sys.path.insert(0, str(API_DIR.parent))  # lets tests import each other as tests.*
 
 
 @pytest.fixture

@@ -22,8 +22,9 @@ openai>=1.12.0
 anthropic>=0.18.0
 cerebras-cloud-sdk>=1.0.0
 
-# OCR (for scale detection)
-pytesseract>=0.3.10
+# OCR: RapidOCR (PP-OCR models on ONNX Runtime, Apache-2.0); won our floor-plan benchmark
+rapidocr>=3.10
+onnxruntime>=1.20
 
 # PDF Report Generation
 reportlab>=4.1.0

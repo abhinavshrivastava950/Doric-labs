@@ -12,6 +12,7 @@ import json
 from typing import Optional, List, Tuple
 import numpy as np
 
+from pipeline.plan_text import assign_opening_codes, label_rooms_from_text, scale_from_room_sizes
 from pipeline.rooms_from_walls import drop_isolated_walls, drop_shadow_walls, label_rooms, rooms_from_walls
 from models.parsing import (
     ParseResult, VLMParseResult, CVParseResult,
@@ -228,9 +229,14 @@ def fuse_parsers(
     cv_result: CVParseResult,
     image_dims: Tuple[int, int],
     debug_dir: Optional[str] = None,
+    texts: Optional[list] = None,
 ) -> ParseResult:
     """
     Fuse VLM and CV parsing results into a single ParseResult.
+
+    `texts` are classified OCR items (pipeline.ocr.TextItem). When present they
+    name the rooms, give the true scale from written room sizes, and type
+    openings from their D/W/V codes.
     """
     w, h = image_dims
 
@@ -259,9 +265,30 @@ def fuse_parsers(
     vlm_rooms = _synthesize_rooms_from_vlm(vlm_result, ppm)
     cv_rooms = cv_result.rooms
     wall_rooms = rooms_from_walls(walls, image_dims, ppm)
+
+    # Step 3b: written room sizes give the true scale (Indian plans are often not to scale).
+    if wall_rooms and texts:
+        found = scale_from_room_sizes(wall_rooms, texts)
+        if found:
+            new_ppm, confidence, used = found
+            print(f"Fusion: written room sizes give {new_ppm:.1f} px/m from {used} room(s) (was {ppm:.1f})")
+            if abs(new_ppm / ppm - 1) > 0.2:
+                wall_rooms = rooms_from_walls(walls, image_dims, new_ppm)  # door-gap bridging depends on scale
+            else:
+                for room in wall_rooms:
+                    room.area_m2 = round(room.area_m2 * (ppm / new_ppm) ** 2, 2)
+            ppm = new_ppm
+            scale = ScaleReference(pixels_per_meter=ppm, method="dimension_text", confidence=confidence)
+            for wall in walls:
+                length_px = np.hypot(wall.end.x - wall.start.x, wall.end.y - wall.start.y)
+                wall.length_m = round(length_px / ppm, 2)
+                wall.thickness_m = max(0.1, round(wall.thickness_px / ppm, 3))
+
     if wall_rooms:
         if vlm_result.raw_response:
             label_rooms(wall_rooms, vlm_rooms)
+        if texts:
+            label_rooms_from_text(wall_rooms, texts)  # what is written on the plan wins
         for room in wall_rooms:
             if room.room_type == "other":
                 room.room_type = _classify_room_type(room.label)
@@ -278,6 +305,8 @@ def fuse_parsers(
     openings = cv_result.openings
     for opening in openings:
         opening.width_m = round(opening.width_m / ppm, 3)
+    if texts:
+        assign_opening_codes(openings, texts, ppm)
 
     # Build result
     result = ParseResult(

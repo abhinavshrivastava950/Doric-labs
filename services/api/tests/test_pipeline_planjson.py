@@ -8,14 +8,14 @@ from pipeline import CVParser, GeometryAnalyzer, VLMParser, fuse_parsers, prepro
 from pipeline.planjson import build_planjson, validate_plan
 
 
-def parse(path):
+def parse(path, texts=None):
     image = cv2.imread(str(path))
     debug = tempfile.mkdtemp()
     _, binary, _ = preprocess_image(image, debug_dir=debug, debug_prefix="p")
     vlm = VLMParser(api_key="").parse(image, debug_dir=debug)
     cv_result = CVParser().parse(image, binary, debug_dir=debug)
     h, w = image.shape[:2]
-    parse_result = fuse_parsers(vlm, cv_result, (w, h), debug_dir=debug)
+    parse_result = fuse_parsers(vlm, cv_result, (w, h), debug_dir=debug, texts=texts)
     geometry = GeometryAnalyzer().analyze(parse_result, debug_dir=debug)
     return parse_result, geometry
 

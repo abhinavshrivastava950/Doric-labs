@@ -1,0 +1,106 @@
+{
+ "pixels_per_meter": 98.425,
+ "rooms": [
+  {
+   "name": "LIVING",
+   "type": "living",
+   "clear_size_m": [
+    5.925,
+    3.791
+   ],
+   "size_text": "19'5\"X12'5\""
+  },
+  {
+   "name": "BED ROOM",
+   "type": "bedroom",
+   "clear_size_m": [
+    5.925,
+    3.791
+   ],
+   "size_text": "19'5\"X12'5\""
+  },
+  {
+   "name": "KITCHEN",
+   "type": "kitchen",
+   "clear_size_m": [
+    4.705,
+    4.096
+   ],
+   "size_text": "15'5\"X13'5\""
+  },
+  {
+   "name": "TOILET",
+   "type": "toilet",
+   "clear_size_m": [
+    2.324,
+    3.486
+   ],
+   "size_text": "7'8\"X11'5\""
+  },
+  {
+   "name": "POOJA",
+   "type": "pooja",
+   "clear_size_m": [
+    2.267,
+    3.486
+   ],
+   "size_text": "7'5\"X11'5\""
+  }
+ ],
+ "openings": [
+  {
+   "code": "D",
+   "type": "door",
+   "width_m": 1.067
+  },
+  {
+   "code": "D1",
+   "type": "door",
+   "width_m": 0.914
+  },
+  {
+   "code": "D1",
+   "type": "door",
+   "width_m": 0.914
+  },
+  {
+   "code": "D2",
+   "type": "door",
+   "width_m": 0.762
+  },
+  {
+   "code": "D2",
+   "type": "door",
+   "width_m": 0.762
+  },
+  {
+   "code": "W1",
+   "type": "window",
+   "width_m": 1.524
+  },
+  {
+   "code": "W1",
+   "type": "window",
+   "width_m": 1.524
+  },
+  {
+   "code": "W",
+   "type": "window",
+   "width_m": 1.219
+  },
+  {
+   "code": "W",
+   "type": "window",
+   "width_m": 1.219
+  },
+  {
+   "code": "V",
+   "type": "ventilator",
+   "width_m": 0.61
+  }
+ ],
+ "walls": {
+  "exterior": 4,
+  "interior": 4
+ }
+}

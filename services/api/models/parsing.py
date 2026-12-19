@@ -45,6 +45,9 @@ class Opening(BaseModel):
     parent_wall_id: Optional[str] = Field(
         default=None, description="ID of the wall containing this opening"
     )
+    code: Optional[str] = Field(
+        default=None, description="Schedule code written next to it on the plan, e.g. D1, W, V"
+    )
 
 
 class Room(BaseModel):
@@ -95,7 +98,7 @@ class ScaleReference(BaseModel):
         default=0.5, ge=0.0, le=1.0, description="Confidence in scale accuracy"
     )
     method: Literal[
-        "scale_bar", "door_width", "vlm_estimate", "vlm_cv_fusion", "default"
+        "scale_bar", "door_width", "vlm_estimate", "vlm_cv_fusion", "dimension_text", "default"
     ] = Field(default="default", description="Method used to determine scale")
 
 

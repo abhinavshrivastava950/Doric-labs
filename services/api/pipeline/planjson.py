@@ -34,6 +34,8 @@ SLAB_THICKNESS_M = 0.15
 DOOR_HEIGHT_M = 2.1
 WINDOW_HEIGHT_M = 1.2
 WINDOW_SILL_M = 0.9
+LINTEL_M = 2.1               # Indian practice: door heads, window heads and ventilators align at 2.1 m
+VENTILATOR_HEIGHT_M = 0.45   # common 600 x 450 mm bath/kitchen ventilator
 MIN_WALL_LENGTH_M = 0.05
 MIN_OPENING_WIDTH_M = 0.3
 OPENING_END_MARGIN_M = 0.05   # keep openings this far from wall ends
@@ -151,6 +153,7 @@ def build_planjson(
     plan_id: str,
     name: Optional[str] = None,
     llm_calls: int = 0,
+    texts: Optional[list] = None,
 ) -> dict:
     """Build a PlanJSON v1 dict. Call `validate_plan` on the result before trusting it."""
     warnings: list[str] = []
@@ -232,7 +235,7 @@ def build_planjson(
         "openings": openings_out,
         "rooms": rooms_out,
         "stairs": [],
-        "annotations": [
+        "annotations": _annotations(texts, ppm) if texts else [
             {"text": r["name"], "position": _pt(*_centroid(poly)), "kind": "room_name"}
             for r, (_, poly) in zip(rooms_out, room_polys) if r.get("name")
         ],
@@ -243,6 +246,15 @@ def build_planjson(
             "warnings": warnings,
         },
     }
+
+
+def _annotations(texts: list, ppm: float) -> list[dict]:
+    kinds = {"room_name": "room_name", "size": "dimension", "dimension": "dimension"}
+    out = []
+    for t in texts:
+        x, y = t.center
+        out.append({"text": t.text.strip(), "position": _pt(x / ppm, y / ppm), "kind": kinds.get(t.kind, "other")})
+    return out
 
 
 def _centroid(poly: Polygon) -> tuple[float, float]:
@@ -283,6 +295,9 @@ def _place_opening(op: Opening, walls_by_id: dict[str, _Wall], walls: list[_Wall
             "height_m": DOOR_HEIGHT_M, "sill_m": 0.0, "hinge": "start",
             "swing_side": _door_swing(wall, along, rooms),
         })
+    elif (op.code or "").upper().startswith("V"):
+        out.update({"subtype": "ventilator", "height_m": VENTILATOR_HEIGHT_M,
+                    "sill_m": round(LINTEL_M - VENTILATOR_HEIGHT_M, 3)})
     else:
         out.update({"subtype": "casement", "height_m": WINDOW_HEIGHT_M, "sill_m": WINDOW_SILL_M})
     return out

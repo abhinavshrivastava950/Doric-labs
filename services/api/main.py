@@ -308,6 +308,17 @@ async def analyze_floor_plan(
         )
         stages_completed.append("preprocessing")
 
+        # Stage 1b: Read the text on the plan (room names, sizes, D/W/V codes)
+        print(f"\n[{file_id}] Stage 1b: OCR...")
+        try:
+            from pipeline.ocr import merge_room_labels, read_text
+            texts = merge_room_labels(read_text(image))
+            print(f"  OCR: {len(texts)} text items")
+            stages_completed.append("ocr")
+        except Exception as e:  # OCR must never block the rest of the analysis
+            print(f"  OCR failed: {e}")
+            texts = []
+
         # Stage 2: VLM Parsing
         print(f"\n[{file_id}] Stage 2: VLM Parsing...")
         vlm_parser = VLMParser(api_key=GOOGLE_AI_API_KEY)
@@ -323,7 +334,7 @@ async def analyze_floor_plan(
         # Stage 4: Parser Fusion
         print(f"\n[{file_id}] Stage 4: Parser Fusion...")
         h, w = image.shape[:2]
-        parse_result = fuse_parsers(vlm_result, cv_result, (w, h), debug_dir=analysis_debug_dir)
+        parse_result = fuse_parsers(vlm_result, cv_result, (w, h), debug_dir=analysis_debug_dir, texts=texts)
         stages_completed.append("parser_fusion")
 
         if scale_override:
@@ -342,7 +353,7 @@ async def analyze_floor_plan(
         from pipeline.planjson import build_planjson, validate_plan
         plan = build_planjson(
             parse_result, geometry_result, plan_id=file_id,
-            llm_calls=1 if vlm_result.raw_response else 0,
+            llm_calls=1 if vlm_result.raw_response else 0, texts=texts,
         )
         plan_errors = validate_plan(plan)
         if plan_errors:
