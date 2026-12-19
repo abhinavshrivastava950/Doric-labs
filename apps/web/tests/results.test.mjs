@@ -9,7 +9,7 @@ import { viewerStyle } from '../src/results/presets.ts'
 
 test('GLB preserves the chosen finish and full solid walls during a wireframe cutaway', async t => {
   // Use a texture-free wall so Three's binary writer only needs the browser FileReader API.
-  const plan = { ...example, walls: [example.walls[0]], rooms: [], openings: [] }
+  const plan = { ...example, walls: [{ ...example.walls[0], kind: 'interior' }], rooms: [], openings: [] }
   if (!globalThis.FileReader) {
     globalThis.FileReader = class {
       async readAsArrayBuffer(blob) {

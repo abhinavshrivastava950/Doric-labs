@@ -3,7 +3,7 @@ import type { Materials } from '../materials.ts'
 import { structurePart } from '../parts/structure/index.ts'
 import { door as generateDoor } from '../parts/structure/doors.ts'
 import { Kit, Parameters, type Slot, type Values } from '../parts/structure/kit.ts'
-import type { Opening } from '../planjson.ts'
+import type { Opening, Wall } from '../planjson.ts'
 import { section } from './section.ts'
 import type { Run } from './walls.ts'
 
@@ -46,7 +46,6 @@ class PairedDoorKit extends Kit {
     super(part.id, m.style, m.structure)
     this.hinge = params.data.hinge === 'start' ? -1 : 1
     this.width = params.number('width')
-    this.group.userData.params = params.data
   }
 
   override box(slot: Slot, w: number, h: number, d: number, x: number, y: number, z: number, pivot?: Matrix4) {
@@ -55,15 +54,16 @@ class PairedDoorKit extends Kit {
   }
 }
 
-function pairedLeaf(part: ReturnType<typeof structurePart>, m: Materials, values: Values) {
+function fittedLeaf(part: ReturnType<typeof structurePart>, m: Materials, values: Values, depth: number, paired: boolean) {
   const defaults = Object.fromEntries(Object.entries(part.params).map(([k, rule]) => [k, rule.default]))
   const params = new Parameters({ ...defaults, ...values })
-  const kit = new PairedDoorKit(part, m, params)
-  generateDoor(kit, params, part.kind)
+  const kit = paired ? new PairedDoorKit(part, m, params) : new Kit(part.id, m.style, m.structure)
+  kit.group.userData.params = params.data
+  generateDoor(kit, params, part.kind, depth)
   return kit.finish()
 }
 
-function door(o: Opening, exterior: boolean, wet: boolean, m: Materials) {
+function door(o: Opening, wall: Wall, wet: boolean, m: Materials) {
   if (o.subtype === 'sliding' || o.subtype === 'pocket') {
     const part = structurePart('door.balcony.' + m.style)
     const width = Math.min(1.8, Math.max(1.5, o.width_m))
@@ -73,14 +73,12 @@ function door(o: Opening, exterior: boolean, wet: boolean, m: Materials) {
   }
 
   const main = m.style === 'classic' ? 'door.main.panelled' : 'door.main.solid'
-  const part = structurePart((wet ? 'door.bathroom' : exterior ? main : 'door.internal.flush') + '.' + m.style)
+  const part = structurePart((wet ? 'door.bathroom' : wall.kind === 'exterior' ? main : 'door.internal.flush') + '.' + m.style)
   const hinges = o.subtype === 'double' || o.subtype === 'french' ? ['start', 'end'] : [o.hinge ?? 'start']
-  const span = o.width_m / hinges.length
-  // PlanJSON measures the entire rough opening. The catalog takes clear width
-  // inside a pair of 62 mm jambs and packing. Scale X and Z together to preserve swing.
-  const { min, max } = part.params.width
+  // Fit the clear span before rotating the shutter. Scaling an already
+  // rotated leaf distorts the swing, handle projection and thickness.
   const packing = Number(part.params.packing.default)
-  const width = Math.max(min!, Math.min(max!, span - 2 * (0.062 + packing) / hinges.length))
+  const width = Math.max(0.22, (o.width_m - 2 * (0.062 + packing)) / hinges.length)
   const group = new Group()
   group.name = part.id
   for (const [i, hinge] of hinges.entries()) {
@@ -88,10 +86,10 @@ function door(o: Opening, exterior: boolean, wet: boolean, m: Materials) {
       width, hinge, swing_side: o.swing_side ?? 'right', angle: 30,
       ...(wet ? { shutter: 'PVC' } : {}),
     }
-    const leaf = hinges.length === 2 ? pairedLeaf(part, m, values) : part.generate(values, m.structure)
+    const leaf = fittedLeaf(part, m, values, wall.thickness_m, hinges.length === 2)
     const [rough, height] = leaf.userData.door.opening as [number, number]
     const scale = o.width_m / (rough + (hinges.length - 1) * width)
-    leaf.scale.set(scale, o.height_m / height, scale)
+    leaf.scale.set(scale, o.height_m / height, 1)
     leaf.position.x = (i - (hinges.length - 1) / 2) * width * scale
     group.add(leaf)
   }
@@ -105,18 +103,17 @@ export function addOpenings(floor: Group, runs: Run[], wet: Set<Opening>, m: Mat
       const limit = Math.min(cut, height) - bottom
       if (limit <= 0) continue
       const key = [o.type, o.subtype, o.width_m, o.height_m, o.hinge, o.swing_side,
-        wall.kind, wet.has(o), limit].join('/')
-      let unit = cache.get(key)
-      if (unit) {
-        unit = unit.clone()
-      } else {
+        wall.kind, wall.thickness_m, wet.has(o), limit].join('/')
+      let template = cache.get(key)
+      if (!template) {
         // Plain openings retain the plastered reveal of the joined wall.
-        unit = o.type === 'door' ? door(o, wall.kind === 'exterior', wet.has(o), m)
+        template = o.type === 'door' ? door(o, wall, wet.has(o), m)
           : o.type === 'window' ? glazing(o, m) : new Group()
-        unit.userData.catalogId = unit.name || 'wall.emulsion.' + m.style
-        if (limit < o.height_m) section(unit, limit)
-        cache.set(key, unit)
+        template.userData.catalogId = template.name || 'wall.emulsion.' + m.style
+        if (limit < o.height_m) section(template, limit)
+        cache.set(key, template)
       }
+      const unit = template.clone()
       const center = start.clone().addScaledVector(direction, o.position_m)
       unit.name = o.id
       unit.position.set(center.x, bottom, center.y)

@@ -2,7 +2,7 @@ import { type Kit, type Parameters, type Slot, pose, signs } from './kit.ts'
 import { infill } from './grills.ts'
 import { frameSlot, glazing } from './windows.ts'
 
-export function door(k: Kit, p: Parameters, kind: string) {
+export function door(k: Kit, p: Parameters, kind: string, wallDepth?: number) {
   const w = p.number('width'), h = p.number('height')
   if (kind === 'balcony') {
     glazing(k,frameSlot(p.data.frame),w,h,2,p.number('slide'),true)
@@ -11,7 +11,7 @@ export function door(k: Kit, p: Parameters, kind: string) {
   const safety = kind === 'safety', main = kind.startsWith('main.')
   const frame: Slot = safety ? 'ms' : kind !== 'bathroom' ? 'wood' : p.data.frame === 'RCC' ? 'concrete' : 'WPC'
   const leaf: Slot = kind !== 'bathroom' ? 'wood' : p.data.shutter === 'PVC' ? 'PVC' : 'WPC'
-  const depth = main || safety ? .1 : .075, jamb = .062, packing = p.number('packing')
+  const depth = wallDepth ?? (main || safety ? .1 : .075), jamb = .062, packing = p.number('packing')
   const outer = w+2*jamb, d = safety ? .035 : p.number('thickness')
   const side = p.data.swing_side === 'left' ? -1 : 1, hinge = p.data.hinge === 'end' ? 1 : -1
   // Schedule widths between jambs. The 62 mm head sits under the lintel.
@@ -22,7 +22,7 @@ export function door(k: Kit, p: Parameters, kind: string) {
   k.box(frame,outer,jamb,depth,0,h-jamb/2,0)
   for (const s of signs) {
     k.box(frame,jamb,high,depth,s*(w+jamb)/2,high/2,0)
-    k.box('plinth',packing,h,depth-.01,s*(outer+packing)/2,h/2,0)
+    k.box('plinth',packing,h,Math.max(depth/2,depth-.01),s*(outer+packing)/2,h/2,0)
     k.box(frame,.012,high,.018,s*(w-.012)/2,high/2,side*(depth/2-d-.012))
     // The dark reveal separates the shutter from a matching wood frame at distance.
     k.box('rubber',.006,high,.003,s*(w+.006)/2,high/2,side*(depth+.003)/2)
@@ -51,9 +51,11 @@ export function door(k: Kit, p: Parameters, kind: string) {
   } else {
     k.box(leaf,w-.006,leafH,d,0,cy,0,pivot)
     for (const s of signs) {
+      // A narrow paired leaf may only have room for plain joinery.
+      if (w < .45) continue
       const z = s*d/2
       if (kind === 'main.panelled' || (kind === 'bathroom' && k.style === 'classic')) {
-        const cols = k.style === 'classic' ? 2 : 1
+        const cols = k.style === 'classic' && w > .50 ? 2 : 1
         const rows = k.style === 'modern' ? 4 : 3
         const pw = (w-.21)/cols, ph = (leafH-.18)/rows
         for (let i=0; i<cols; i++) for (let j=0; j<rows; j++) {

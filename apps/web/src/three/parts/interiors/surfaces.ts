@@ -38,7 +38,14 @@ function noise(u: number, v: number, n: number) {
     + b * ((1 - a) * hash(x, y + 1) + a * hash(x + 1, y + 1))
 }
 
-function pattern(kind: Finish) {
+// Shared by every home for the lifetime of the viewer. Only the finite
+// catalog keys are cached, never per-plan AO or mutable materials.
+const patterns = new Map<string, DataTexture>()
+
+function pattern(kind: Finish, style: Style) {
+  const key = style + '/' + kind
+  const cached = patterns.get(key)
+  if (cached) return cached
   const [w, h] = modules[kind]
   const tiled = !['platform', 'exterior', 'teak', 'print'].includes(kind)
   const cols = tiled && w <= .8 ? 2 : 1
@@ -92,6 +99,7 @@ function pattern(kind: Finish) {
   map.minFilter = LinearMipmapLinearFilter
   map.anisotropy = 4
   map.needsUpdate = true
+  patterns.set(key, map)
   return map
 }
 
@@ -99,7 +107,7 @@ export function surface(kind: Finish, style: Style, tint?: string) {
   const [base, roughness] = tones[kind]
   const color = tint ?? (kind === 'kitchenTile' && style === 'classic' ? '#ecd3ab'
     : kind === 'bathTile' && style === 'regular' ? '#d7e6ec' : base)
-  const map = pattern(kind)
+  const map = pattern(kind, style)
   const material = new MeshStandardMaterial({ color, map, roughness })
   material.name = kind
   if (kind === 'exterior' || kind === 'antiSkid') {

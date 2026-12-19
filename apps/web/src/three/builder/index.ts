@@ -37,19 +37,29 @@ export function buildHome(plan: PlanJSON, options: HomeOptions = {}): Group {
   home.name = plan.id
   const style = typeof options.style === 'string' ? options.style : options.style?.style ?? defaultStyle
   const cut = options.cutHeight ?? Infinity
+  const m = createMaterials(style)
   for (const level of plan.levels) {
-    const m = createMaterials(style)
     const floor = new Group()
     floor.name = level.id
     floor.position.y = level.elevation_m
     home.add(floor)
     const slab = level.slab_thickness_m ?? 0.15
+    floor.userData.slabBottom = level.elevation_m - slab
     const runs = plan.walls.filter(w => w.level_id === level.id)
       .map(w => wallRun(w, level, plan.openings))
     const inside = new Map<Run, number>()
     const wet = new Set<Opening>()
     const rooms: Footprint = []
-    const finishes = new Set<MeshStandardMaterial>()
+    // Floor AO is local to this storey. Keep the shared finish maps intact.
+    const finishes = new Map<Floor, MeshStandardMaterial>()
+    function floorFinish(kind: Floor) {
+      let material = finishes.get(kind)
+      if (!material) {
+        material = m.interior.finish(kind).clone()
+        finishes.set(kind, material)
+      }
+      return material
+    }
     for (const room of plan.rooms) {
       if (room.level_id !== level.id) continue
       const polygon = union([room.polygon.map(p => [p.x, p.y] as [number, number])])
@@ -60,8 +70,7 @@ export function buildHome(plan: PlanJSON, options: HomeOptions = {}): Group {
         if (wetRoom(room)) for (const hole of face.holes) wet.add(hole.opening)
       }
       const kind = options.floors?.[room.type] ?? defaultFloor(room.type, style)
-      const finish = m.interior.finish(kind)
-      finishes.add(finish)
+      const finish = floorFinish(kind)
       // Use the catalog finish in metre UVs on the exact polygon, including concave rooms.
       const surface = new Solid().slab(polygon, -slab, 0).mesh(room.id, finish)
       surface.userData.catalogId = interiorEntry('floor.' + kind + '.' + style).id
@@ -82,20 +91,21 @@ export function buildHome(plan: PlanJSON, options: HomeOptions = {}): Group {
       floor.add(foundation.mesh('Foundation', m.structure.plinth!))
     }
     if (thresholds.length) {
-      const finish = m.interior.finish(options.floors?.living ?? defaultFloor('living', style))
-      finishes.add(finish)
+      const finish = floorFinish(options.floors?.living ?? defaultFloor('living', style))
       floor.add(new Solid().slab(thresholds, 0, 0).mesh('Thresholds', finish))
     }
     if (base.length && finishes.size) {
       const contact = floorOcclusion(base)
-      for (const finish of finishes) finish.aoMap = contact
+      for (const finish of finishes.values()) finish.aoMap = contact
     }
     if (skirting.length) {
       const { height } = interiorEntry('wall.skirting.' + style).parameters
       floor.add(new Solid().slab(skirting, 0, Math.min(height.default, cut)).mesh('Skirting', m.interior.trim))
     }
     if (options.ceiling && cut >= level.height_m) {
-      floor.add(new Solid().slab(rooms, level.height_m, level.height_m + 0.04).mesh('Ceiling', m.interior.plaster))
+      const ceiling = new Solid().slab(rooms, level.height_m, level.height_m + 0.04).mesh('Ceiling', m.interior.plaster)
+      ceiling.userData.ceiling = true
+      floor.add(ceiling)
     }
     addOpenings(floor, runs, wet, m, cut)
     for (const stair of plan.stairs ?? []) {
@@ -124,7 +134,8 @@ export function disposeHome(home: Group) {
     materials.add(child.material)
   })
   geometries.forEach(geometry => geometry.dispose())
-  const maps = new Set([...materials].flatMap(material => [material.map, material.aoMap, material.bumpMap]))
+  // Diffuse and bump maps belong to the shared procedural finish cache.
+  const maps = new Set([...materials].map(material => material.aoMap))
   maps.forEach(map => map?.dispose())
   materials.forEach(material => material.dispose())
 }
