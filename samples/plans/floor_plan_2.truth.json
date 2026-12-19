@@ -1,0 +1,28 @@
+{
+ "labelled_by": "hand-labelled from the drawing (Claude, visual); verify before treating as final",
+ "units": "m",
+ "rooms": [
+  {"name": "LIVING ROOM", "type": "living"},
+  {"name": "BEDROOM 1", "type": "bedroom"},
+  {"name": "BEDROOM 2", "type": "bedroom"},
+  {"name": "KITCHEN", "type": "kitchen"},
+  {"name": "BATH", "type": "bathroom"},
+  {"name": "ENTRY", "type": "foyer"}
+ ],
+ "openings": [
+  {"code": null, "type": "window", "between": ["LIVING ROOM", "outside"], "center_px": [185, 78]},
+  {"code": null, "type": "window", "between": ["LIVING ROOM", "outside"], "center_px": [83, 175]},
+  {"code": null, "type": "window", "between": ["BEDROOM 1", "outside"], "center_px": [530, 78]},
+  {"code": null, "type": "window", "between": ["BEDROOM 1", "outside"], "center_px": [728, 160]},
+  {"code": null, "type": "window", "between": ["BEDROOM 2", "outside"], "center_px": [83, 370]},
+  {"code": null, "type": "window", "between": ["BATH", "outside"], "center_px": [728, 360]},
+  {"code": null, "type": "door", "between": ["BEDROOM 1", "LIVING ROOM"], "center_px": [407, 235]},
+  {"code": null, "type": "door", "between": ["BEDROOM 1", "KITCHEN"], "center_px": [452, 285]},
+  {"code": null, "type": "door", "between": ["BATH", "KITCHEN"], "center_px": [576, 327]},
+  {"code": null, "type": "door", "between": ["ENTRY", "outside"], "center_px": [440, 549]},
+  {"code": null, "type": "opening", "between": ["ENTRY", "KITCHEN"], "center_px": [420, 482]}
+ ],
+ "entrance": {"room": "ENTRY", "opening_code": null},
+ "north_arrow": {"present": false, "points": null},
+ "known_plan_flaws": ["BEDROOM 2 has no door: it cannot be reached from the entrance"]
+}

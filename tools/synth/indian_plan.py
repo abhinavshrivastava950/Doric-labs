@@ -126,10 +126,26 @@ def draw(seed: int = 7, margin_ft: float = 5):
     d.text((W / 2, H - 0.8 * s), "GROUND FLOOR PLAN", fill="black", font=_font(FONTS_B, 24), anchor="mm")
     d.text((W - 1.5 * s, 1.5 * s), "N", fill="black", font=_font(FONTS_B, 22), anchor="mm")
 
+    def room_at(x, y):
+        for name, _, x0, y0, x1, y1 in ROOMS:
+            if x0 < x < x1 and y0 < y < y1:
+                return name
+        return "outside"
+
+    openings = []
+    for code, wi, (cx, cy), wd, kind in OPENINGS:
+        x0, y0, x1, y1, _ = WALLS[wi]
+        a, b = ((cx, cy - 1), (cx, cy + 1)) if y0 == y1 else ((cx - 1, cy), (cx + 1, cy))
+        openings.append({"code": code, "type": kind, "width_m": round(wd * FT_M, 3),
+                         "between": sorted([room_at(*a), room_at(*b)]),
+                         "center_px": [round(v) for v in P(cx, cy)]})
     truth = {
         "pixels_per_meter": round(PX_PER_FT / FT_M, 3),
+        "units": "ft-in",
         "rooms": truth_rooms,
-        "openings": [{"code": c, "type": k, "width_m": round(wd * FT_M, 3)} for c, _, _, wd, k in OPENINGS],
+        "openings": openings,
+        "entrance": {"room": "LIVING", "opening_code": "D"},
+        "north_arrow": {"present": True, "points": "up"},
         "walls": {"exterior": 4, "interior": 4},
     }
     return img, truth

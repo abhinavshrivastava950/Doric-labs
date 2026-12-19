@@ -1,5 +1,6 @@
 {
  "pixels_per_meter": 98.425,
+ "units": "ft-in",
  "rooms": [
   {
    "name": "LIVING",
@@ -51,54 +52,142 @@
   {
    "code": "D",
    "type": "door",
-   "width_m": 1.067
+   "width_m": 1.067,
+   "between": [
+    "LIVING",
+    "outside"
+   ],
+   "center_px": [
+    390,
+    150
+   ]
   },
   {
    "code": "D1",
    "type": "door",
-   "width_m": 0.914
+   "width_m": 0.914,
+   "between": [
+    "BED ROOM",
+    "LIVING"
+   ],
+   "center_px": [
+    570,
+    540
+   ]
   },
   {
    "code": "D1",
    "type": "door",
-   "width_m": 0.914
+   "width_m": 0.914,
+   "between": [
+    "KITCHEN",
+    "LIVING"
+   ],
+   "center_px": [
+    750,
+    360
+   ]
   },
   {
    "code": "D2",
    "type": "door",
-   "width_m": 0.762
+   "width_m": 0.762,
+   "between": [
+    "KITCHEN",
+    "TOILET"
+   ],
+   "center_px": [
+    870,
+    570
+   ]
   },
   {
    "code": "D2",
    "type": "door",
-   "width_m": 0.762
+   "width_m": 0.762,
+   "between": [
+    "KITCHEN",
+    "POOJA"
+   ],
+   "center_px": [
+    1110,
+    570
+   ]
   },
   {
    "code": "W1",
    "type": "window",
-   "width_m": 1.524
+   "width_m": 1.524,
+   "between": [
+    "LIVING",
+    "outside"
+   ],
+   "center_px": [
+    150,
+    345
+   ]
   },
   {
    "code": "W1",
    "type": "window",
-   "width_m": 1.524
+   "width_m": 1.524,
+   "between": [
+    "BED ROOM",
+    "outside"
+   ],
+   "center_px": [
+    150,
+    735
+   ]
   },
   {
    "code": "W",
    "type": "window",
-   "width_m": 1.219
+   "width_m": 1.219,
+   "between": [
+    "KITCHEN",
+    "outside"
+   ],
+   "center_px": [
+    1230,
+    360
+   ]
   },
   {
    "code": "W",
    "type": "window",
-   "width_m": 1.219
+   "width_m": 1.219,
+   "between": [
+    "BED ROOM",
+    "outside"
+   ],
+   "center_px": [
+    450,
+    930
+   ]
   },
   {
    "code": "V",
    "type": "ventilator",
-   "width_m": 0.61
+   "width_m": 0.61,
+   "between": [
+    "TOILET",
+    "outside"
+   ],
+   "center_px": [
+    870,
+    930
+   ]
   }
  ],
+ "entrance": {
+  "room": "LIVING",
+  "opening_code": "D"
+ },
+ "north_arrow": {
+  "present": true,
+  "points": "up"
+ },
  "walls": {
   "exterior": 4,
   "interior": 4
