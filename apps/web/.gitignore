@@ -1,3 +1,6 @@
+# Three.js source, excluded by the repository's Python parts/ rule
+!/src/three/parts/
+
 # Logs
 logs
 *.log

@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, 'index.html'),
         builder: path.resolve(__dirname, 'dev-builder.html'),
+        interiors: path.resolve(__dirname, 'dev-interiors.html'),
       },
     },
   },
