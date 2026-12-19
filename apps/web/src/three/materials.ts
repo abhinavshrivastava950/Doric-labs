@@ -4,6 +4,7 @@ import {
 } from 'three'
 
 export interface StylePreset {
+  floorMaterial?: (wet: boolean) => MeshStandardMaterial
   name: string
   wall: string
   oak: string
@@ -105,11 +106,13 @@ export function createMaterials(style: StylePreset = modern) {
       })
     },
     get floor() {
+      if (style.floorMaterial) return planks ??= style.floorMaterial(false)
       return planks ??= new MeshStandardMaterial({
         color: style.oak, map: surface('oak'), roughness: 0.58,
       })
     },
     get tile() {
+      if (style.floorMaterial) return tiles ??= style.floorMaterial(true)
       return tiles ??= new MeshStandardMaterial({
         color: style.stone, map: surface('stone'), roughness: 0.47,
       })

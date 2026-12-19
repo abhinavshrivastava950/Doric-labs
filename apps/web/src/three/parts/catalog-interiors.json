@@ -1,0 +1,947 @@
+[
+  {
+    "id": "floor.vitrified600.modern", "family": "floor", "style": "modern", "label": "Vitrified · 600 × 600",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.vitrified600.classic", "family": "floor", "style": "classic", "label": "Vitrified · 600 × 600",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.vitrified600.regular", "family": "floor", "style": "regular", "label": "Vitrified · 600 × 600",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.vitrified800.modern", "family": "floor", "style": "modern", "label": "Vitrified · 800 × 800",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.vitrified800.classic", "family": "floor", "style": "classic", "label": "Vitrified · 800 × 800",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.vitrified800.regular", "family": "floor", "style": "regular", "label": "Vitrified · 800 × 800",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.vitrified1200.modern", "family": "floor", "style": "modern", "label": "Vitrified · 600 × 1200",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.vitrified1200.classic", "family": "floor", "style": "classic", "label": "Vitrified · 600 × 1200",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.vitrified1200.regular", "family": "floor", "style": "regular", "label": "Vitrified · 600 × 1200",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.makrana.modern", "family": "floor", "style": "modern", "label": "Makrana marble",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.makrana.classic", "family": "floor", "style": "classic", "label": "Makrana marble",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.makrana.regular", "family": "floor", "style": "regular", "label": "Makrana marble",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.italian.modern", "family": "floor", "style": "modern", "label": "Italian marble",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.italian.classic", "family": "floor", "style": "classic", "label": "Italian marble",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.italian.regular", "family": "floor", "style": "regular", "label": "Italian marble",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.granite.modern", "family": "floor", "style": "modern", "label": "Granite",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.granite.classic", "family": "floor", "style": "classic", "label": "Granite",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.granite.regular", "family": "floor", "style": "regular", "label": "Granite",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.kota.modern", "family": "floor", "style": "modern", "label": "Kota stone",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.kota.classic", "family": "floor", "style": "classic", "label": "Kota stone",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.kota.regular", "family": "floor", "style": "regular", "label": "Kota stone",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.antiSkid.modern", "family": "floor", "style": "modern", "label": "Anti-skid · 300 × 300",
+    "roomTypes": ["bathroom","toilet","laundry","utility","balcony","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.antiSkid.classic", "family": "floor", "style": "classic", "label": "Anti-skid · 300 × 300",
+    "roomTypes": ["bathroom","toilet","laundry","utility","balcony","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.antiSkid.regular", "family": "floor", "style": "regular", "label": "Anti-skid · 300 × 300",
+    "roomTypes": ["bathroom","toilet","laundry","utility","balcony","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.laminate.modern", "family": "floor", "style": "modern", "label": "Laminate · optional",
+    "roomTypes": ["bedroom"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.laminate.classic", "family": "floor", "style": "classic", "label": "Laminate · optional",
+    "roomTypes": ["bedroom"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "floor.laminate.regular", "family": "floor", "style": "regular", "label": "Laminate · optional",
+    "roomTypes": ["bedroom"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20}},
+    "source": "H · Floor tile / catalog · Floors"
+  },
+  {
+    "id": "wall.emulsion.modern", "family": "wall", "style": "modern", "label": "Putty & emulsion",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3,"depth":0.012}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3,"min":0.1,"max":20},"depth":{"default":0.012,"min":0.012,"max":0.012},"height":{"default":2.85,"min":0.1,"max":4.5}},
+    "source": "E · Plaster / catalog · Wall assembly"
+  },
+  {
+    "id": "wall.emulsion.classic", "family": "wall", "style": "classic", "label": "Putty & emulsion",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3,"depth":0.012}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3,"min":0.1,"max":20},"depth":{"default":0.012,"min":0.012,"max":0.012},"height":{"default":2.85,"min":0.1,"max":4.5}},
+    "source": "E · Plaster / catalog · Wall assembly"
+  },
+  {
+    "id": "wall.emulsion.regular", "family": "wall", "style": "regular", "label": "Putty & emulsion",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3,"depth":0.012}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3,"min":0.1,"max":20},"depth":{"default":0.012,"min":0.012,"max":0.012},"height":{"default":2.85,"min":0.1,"max":4.5}},
+    "source": "E · Plaster / catalog · Wall assembly"
+  },
+  {
+    "id": "wall.exterior.modern", "family": "wall", "style": "modern", "label": "Exterior texture paint",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3,"depth":0.018}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3,"min":0.1,"max":20},"depth":{"default":0.018,"min":0.018,"max":0.018},"height":{"default":2.85,"min":2.75,"max":4.5}},
+    "source": "E · Plaster / catalog · Wall assembly"
+  },
+  {
+    "id": "wall.exterior.classic", "family": "wall", "style": "classic", "label": "Exterior texture paint",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3,"depth":0.018}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3,"min":0.1,"max":20},"depth":{"default":0.018,"min":0.018,"max":0.018},"height":{"default":2.85,"min":2.75,"max":4.5}},
+    "source": "E · Plaster / catalog · Wall assembly"
+  },
+  {
+    "id": "wall.exterior.regular", "family": "wall", "style": "regular", "label": "Exterior texture paint",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3,"depth":0.018}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3,"min":0.1,"max":20},"depth":{"default":0.018,"min":0.018,"max":0.018},"height":{"default":2.85,"min":2.75,"max":4.5}},
+    "source": "E · Plaster / catalog · Wall assembly"
+  },
+  {
+    "id": "wall.bath.modern", "family": "wall", "style": "modern", "label": "Bathroom dado",
+    "roomTypes": ["bathroom","toilet","laundry","utility","balcony"],
+    "footprint": {"width":3,"depth":0.011}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3,"min":0.1,"max":20},"depth":{"default":0.011,"min":0.011,"max":0.011}},
+    "source": "H · Bath wall tile"
+  },
+  {
+    "id": "wall.bath.classic", "family": "wall", "style": "classic", "label": "Bathroom dado",
+    "roomTypes": ["bathroom","toilet","laundry","utility","balcony"],
+    "footprint": {"width":3,"depth":0.011}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3,"min":0.1,"max":20},"depth":{"default":0.011,"min":0.011,"max":0.011}},
+    "source": "H · Bath wall tile"
+  },
+  {
+    "id": "wall.bath.regular", "family": "wall", "style": "regular", "label": "Bathroom dado",
+    "roomTypes": ["bathroom","toilet","laundry","utility","balcony"],
+    "footprint": {"width":3,"depth":0.011}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3,"min":0.1,"max":20},"depth":{"default":0.011,"min":0.011,"max":0.011}},
+    "source": "H · Bath wall tile"
+  },
+  {
+    "id": "wall.kitchen.modern", "family": "wall", "style": "modern", "label": "Kitchen dado",
+    "roomTypes": ["kitchen","utility"],
+    "footprint": {"width":3,"depth":0.01}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3,"min":0.1,"max":20},"depth":{"default":0.01,"min":0.01,"max":0.01},"counter":{"default":0.85,"min":0.81,"max":0.91},"dado":{"default":0.6,"min":0.6,"max":0.75}},
+    "source": "H · Kitchen platform / brief §2"
+  },
+  {
+    "id": "wall.kitchen.classic", "family": "wall", "style": "classic", "label": "Kitchen dado",
+    "roomTypes": ["kitchen","utility"],
+    "footprint": {"width":3,"depth":0.01}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3,"min":0.1,"max":20},"depth":{"default":0.01,"min":0.01,"max":0.01},"counter":{"default":0.85,"min":0.81,"max":0.91},"dado":{"default":0.6,"min":0.6,"max":0.75}},
+    "source": "H · Kitchen platform / brief §2"
+  },
+  {
+    "id": "wall.kitchen.regular", "family": "wall", "style": "regular", "label": "Kitchen dado",
+    "roomTypes": ["kitchen","utility"],
+    "footprint": {"width":3,"depth":0.01}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3,"min":0.1,"max":20},"depth":{"default":0.01,"min":0.01,"max":0.01},"counter":{"default":0.85,"min":0.81,"max":0.91},"dado":{"default":0.6,"min":0.6,"max":0.75}},
+    "source": "H · Kitchen platform / brief §2"
+  },
+  {
+    "id": "wall.skirting.modern", "family": "wall", "style": "modern", "label": "Skirting",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3,"depth":0.016}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3,"min":0.1,"max":20},"depth":{"default":0.016,"min":0.016,"max":0.016},"height":{"default":0.095,"min":0.06,"max":0.15}},
+    "source": "Parts-library catalog outline · Wall assembly"
+  },
+  {
+    "id": "wall.skirting.classic", "family": "wall", "style": "classic", "label": "Skirting",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3,"depth":0.016}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3,"min":0.1,"max":20},"depth":{"default":0.016,"min":0.016,"max":0.016},"height":{"default":0.095,"min":0.06,"max":0.15}},
+    "source": "Parts-library catalog outline · Wall assembly"
+  },
+  {
+    "id": "wall.skirting.regular", "family": "wall", "style": "regular", "label": "Skirting",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3,"depth":0.016}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3,"min":0.1,"max":20},"depth":{"default":0.016,"min":0.016,"max":0.016},"height":{"default":0.095,"min":0.06,"max":0.15}},
+    "source": "Parts-library catalog outline · Wall assembly"
+  },
+  {
+    "id": "ceiling.plain.modern", "family": "ceiling", "style": "modern", "label": "Plaster ceiling",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20},"height":{"default":2.85,"min":2.75,"max":4.5}},
+    "source": "B · Slab / floor finish / ceiling plaster"
+  },
+  {
+    "id": "ceiling.plain.classic", "family": "ceiling", "style": "classic", "label": "Plaster ceiling",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20},"height":{"default":2.85,"min":2.75,"max":4.5}},
+    "source": "B · Slab / floor finish / ceiling plaster"
+  },
+  {
+    "id": "ceiling.plain.regular", "family": "ceiling", "style": "regular", "label": "Plaster ceiling",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20},"height":{"default":2.85,"min":2.75,"max":4.5}},
+    "source": "B · Slab / floor finish / ceiling plaster"
+  },
+  {
+    "id": "ceiling.pop.modern", "family": "ceiling", "style": "modern", "label": "POP perimeter & cove",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20},"height":{"default":2.85,"min":2.75,"max":4.5},"drop":{"default":0.12,"min":0.075,"max":0.15}},
+    "source": "H · False ceiling drop / B · AC room"
+  },
+  {
+    "id": "ceiling.pop.classic", "family": "ceiling", "style": "classic", "label": "POP perimeter & cove",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20},"height":{"default":2.85,"min":2.75,"max":4.5},"drop":{"default":0.12,"min":0.075,"max":0.15}},
+    "source": "H · False ceiling drop / B · AC room"
+  },
+  {
+    "id": "ceiling.pop.regular", "family": "ceiling", "style": "regular", "label": "POP perimeter & cove",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":3.6,"depth":3}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":3.6,"min":0.9,"max":20},"depth":{"default":3,"min":0.9,"max":20},"height":{"default":2.85,"min":2.75,"max":4.5},"drop":{"default":0.12,"min":0.075,"max":0.15}},
+    "source": "H · False ceiling drop / B · AC room"
+  },
+  {
+    "id": "kitchen.straight.modern", "family": "kitchen", "style": "modern", "label": "Straight kitchen",
+    "roomTypes": ["kitchen"],
+    "footprint": {"width":3.3,"depth":0.6}, "clearance": {"front":1,"side":0,"back":0,"aisle":1},
+    "parameters": {"width":{"default":3.3,"min":3,"max":6},"depth":{"default":0.6,"min":0.6,"max":0.6},"counter":{"default":0.85,"min":0.81,"max":0.91},"dado":{"default":0.6,"min":0.6,"max":0.75},"gap":{"default":0.6,"min":0.53,"max":0.61},"top":{"default":0.02,"min":0.018,"max":0.02},"upperDepth":{"default":0.34,"min":0.3,"max":0.38}},
+    "source": "H · Kitchen platform / Wall cabinets / Clearances"
+  },
+  {
+    "id": "kitchen.straight.classic", "family": "kitchen", "style": "classic", "label": "Straight kitchen",
+    "roomTypes": ["kitchen"],
+    "footprint": {"width":3.3,"depth":0.6}, "clearance": {"front":1,"side":0,"back":0,"aisle":1},
+    "parameters": {"width":{"default":3.3,"min":3,"max":6},"depth":{"default":0.6,"min":0.6,"max":0.6},"counter":{"default":0.85,"min":0.81,"max":0.91},"dado":{"default":0.6,"min":0.6,"max":0.75},"gap":{"default":0.6,"min":0.53,"max":0.61},"top":{"default":0.02,"min":0.018,"max":0.02},"upperDepth":{"default":0.34,"min":0.3,"max":0.38}},
+    "source": "H · Kitchen platform / Wall cabinets / Clearances"
+  },
+  {
+    "id": "kitchen.straight.regular", "family": "kitchen", "style": "regular", "label": "Straight kitchen",
+    "roomTypes": ["kitchen"],
+    "footprint": {"width":3.3,"depth":0.6}, "clearance": {"front":1,"side":0,"back":0,"aisle":1},
+    "parameters": {"width":{"default":3.3,"min":3,"max":6},"depth":{"default":0.6,"min":0.6,"max":0.6},"counter":{"default":0.85,"min":0.81,"max":0.91},"dado":{"default":0.6,"min":0.6,"max":0.75},"gap":{"default":0.6,"min":0.53,"max":0.61},"top":{"default":0.02,"min":0.018,"max":0.02},"upperDepth":{"default":0.34,"min":0.3,"max":0.38}},
+    "source": "H · Kitchen platform / Wall cabinets / Clearances"
+  },
+  {
+    "id": "kitchen.l.modern", "family": "kitchen", "style": "modern", "label": "L-shaped kitchen",
+    "roomTypes": ["kitchen"],
+    "footprint": {"width":3.3,"depth":2.4}, "clearance": {"front":1,"side":0,"back":0,"aisle":1},
+    "parameters": {"width":{"default":3.3,"min":3,"max":6},"depth":{"default":2.4,"min":1.8,"max":5},"counter":{"default":0.85,"min":0.81,"max":0.91},"dado":{"default":0.6,"min":0.6,"max":0.75},"gap":{"default":0.6,"min":0.53,"max":0.61},"top":{"default":0.02,"min":0.018,"max":0.02},"upperDepth":{"default":0.34,"min":0.3,"max":0.38}},
+    "source": "H · Kitchen platform / Wall cabinets / Clearances"
+  },
+  {
+    "id": "kitchen.l.classic", "family": "kitchen", "style": "classic", "label": "L-shaped kitchen",
+    "roomTypes": ["kitchen"],
+    "footprint": {"width":3.3,"depth":2.4}, "clearance": {"front":1,"side":0,"back":0,"aisle":1},
+    "parameters": {"width":{"default":3.3,"min":3,"max":6},"depth":{"default":2.4,"min":1.8,"max":5},"counter":{"default":0.85,"min":0.81,"max":0.91},"dado":{"default":0.6,"min":0.6,"max":0.75},"gap":{"default":0.6,"min":0.53,"max":0.61},"top":{"default":0.02,"min":0.018,"max":0.02},"upperDepth":{"default":0.34,"min":0.3,"max":0.38}},
+    "source": "H · Kitchen platform / Wall cabinets / Clearances"
+  },
+  {
+    "id": "kitchen.l.regular", "family": "kitchen", "style": "regular", "label": "L-shaped kitchen",
+    "roomTypes": ["kitchen"],
+    "footprint": {"width":3.3,"depth":2.4}, "clearance": {"front":1,"side":0,"back":0,"aisle":1},
+    "parameters": {"width":{"default":3.3,"min":3,"max":6},"depth":{"default":2.4,"min":1.8,"max":5},"counter":{"default":0.85,"min":0.81,"max":0.91},"dado":{"default":0.6,"min":0.6,"max":0.75},"gap":{"default":0.6,"min":0.53,"max":0.61},"top":{"default":0.02,"min":0.018,"max":0.02},"upperDepth":{"default":0.34,"min":0.3,"max":0.38}},
+    "source": "H · Kitchen platform / Wall cabinets / Clearances"
+  },
+  {
+    "id": "kitchen.u.modern", "family": "kitchen", "style": "modern", "label": "U-shaped kitchen",
+    "roomTypes": ["kitchen"],
+    "footprint": {"width":3.3,"depth":2.4}, "clearance": {"front":1,"side":0,"back":0,"aisle":1.2},
+    "parameters": {"width":{"default":3.3,"min":3.3,"max":6},"depth":{"default":2.4,"min":1.8,"max":5},"counter":{"default":0.85,"min":0.81,"max":0.91},"dado":{"default":0.6,"min":0.6,"max":0.75},"gap":{"default":0.6,"min":0.53,"max":0.61},"top":{"default":0.02,"min":0.018,"max":0.02},"upperDepth":{"default":0.34,"min":0.3,"max":0.38}},
+    "source": "H · Kitchen platform / Wall cabinets / Clearances"
+  },
+  {
+    "id": "kitchen.u.classic", "family": "kitchen", "style": "classic", "label": "U-shaped kitchen",
+    "roomTypes": ["kitchen"],
+    "footprint": {"width":3.3,"depth":2.4}, "clearance": {"front":1,"side":0,"back":0,"aisle":1.2},
+    "parameters": {"width":{"default":3.3,"min":3.3,"max":6},"depth":{"default":2.4,"min":1.8,"max":5},"counter":{"default":0.85,"min":0.81,"max":0.91},"dado":{"default":0.6,"min":0.6,"max":0.75},"gap":{"default":0.6,"min":0.53,"max":0.61},"top":{"default":0.02,"min":0.018,"max":0.02},"upperDepth":{"default":0.34,"min":0.3,"max":0.38}},
+    "source": "H · Kitchen platform / Wall cabinets / Clearances"
+  },
+  {
+    "id": "kitchen.u.regular", "family": "kitchen", "style": "regular", "label": "U-shaped kitchen",
+    "roomTypes": ["kitchen"],
+    "footprint": {"width":3.3,"depth":2.4}, "clearance": {"front":1,"side":0,"back":0,"aisle":1.2},
+    "parameters": {"width":{"default":3.3,"min":3.3,"max":6},"depth":{"default":2.4,"min":1.8,"max":5},"counter":{"default":0.85,"min":0.81,"max":0.91},"dado":{"default":0.6,"min":0.6,"max":0.75},"gap":{"default":0.6,"min":0.53,"max":0.61},"top":{"default":0.02,"min":0.018,"max":0.02},"upperDepth":{"default":0.34,"min":0.3,"max":0.38}},
+    "source": "H · Kitchen platform / Wall cabinets / Clearances"
+  },
+  {
+    "id": "kitchen.parallel.modern", "family": "kitchen", "style": "modern", "label": "Parallel kitchen",
+    "roomTypes": ["kitchen"],
+    "footprint": {"width":3.3,"depth":2.4}, "clearance": {"front":0,"side":0,"back":0,"aisle":1.2},
+    "parameters": {"width":{"default":3.3,"min":3,"max":6},"depth":{"default":2.4,"min":2.4,"max":5},"counter":{"default":0.85,"min":0.81,"max":0.91},"dado":{"default":0.6,"min":0.6,"max":0.75},"gap":{"default":0.6,"min":0.53,"max":0.61},"top":{"default":0.02,"min":0.018,"max":0.02},"upperDepth":{"default":0.34,"min":0.3,"max":0.38}},
+    "source": "H · Kitchen platform / Wall cabinets / Clearances"
+  },
+  {
+    "id": "kitchen.parallel.classic", "family": "kitchen", "style": "classic", "label": "Parallel kitchen",
+    "roomTypes": ["kitchen"],
+    "footprint": {"width":3.3,"depth":2.4}, "clearance": {"front":0,"side":0,"back":0,"aisle":1.2},
+    "parameters": {"width":{"default":3.3,"min":3,"max":6},"depth":{"default":2.4,"min":2.4,"max":5},"counter":{"default":0.85,"min":0.81,"max":0.91},"dado":{"default":0.6,"min":0.6,"max":0.75},"gap":{"default":0.6,"min":0.53,"max":0.61},"top":{"default":0.02,"min":0.018,"max":0.02},"upperDepth":{"default":0.34,"min":0.3,"max":0.38}},
+    "source": "H · Kitchen platform / Wall cabinets / Clearances"
+  },
+  {
+    "id": "kitchen.parallel.regular", "family": "kitchen", "style": "regular", "label": "Parallel kitchen",
+    "roomTypes": ["kitchen"],
+    "footprint": {"width":3.3,"depth":2.4}, "clearance": {"front":0,"side":0,"back":0,"aisle":1.2},
+    "parameters": {"width":{"default":3.3,"min":3,"max":6},"depth":{"default":2.4,"min":2.4,"max":5},"counter":{"default":0.85,"min":0.81,"max":0.91},"dado":{"default":0.6,"min":0.6,"max":0.75},"gap":{"default":0.6,"min":0.53,"max":0.61},"top":{"default":0.02,"min":0.018,"max":0.02},"upperDepth":{"default":0.34,"min":0.3,"max":0.38}},
+    "source": "H · Kitchen platform / Wall cabinets / Clearances"
+  },
+  {
+    "id": "bath.hung.modern", "family": "bath", "style": "modern", "label": "Wall-hung WC",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.38,"depth":0.56}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.38,"min":0.36,"max":0.42},"depth":{"default":0.56,"min":0.52,"max":0.6}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.hung.classic", "family": "bath", "style": "classic", "label": "Wall-hung WC",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.38,"depth":0.56}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.38,"min":0.36,"max":0.42},"depth":{"default":0.56,"min":0.52,"max":0.6}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.hung.regular", "family": "bath", "style": "regular", "label": "Wall-hung WC",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.38,"depth":0.56}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.38,"min":0.36,"max":0.42},"depth":{"default":0.56,"min":0.52,"max":0.6}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.floor.modern", "family": "bath", "style": "modern", "label": "Floor WC",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.39,"depth":0.7}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.39,"min":0.37,"max":0.42},"depth":{"default":0.7,"min":0.68,"max":0.75}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.floor.classic", "family": "bath", "style": "classic", "label": "Floor WC",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.39,"depth":0.7}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.39,"min":0.37,"max":0.42},"depth":{"default":0.7,"min":0.68,"max":0.75}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.floor.regular", "family": "bath", "style": "regular", "label": "Floor WC",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.39,"depth":0.7}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.39,"min":0.37,"max":0.42},"depth":{"default":0.7,"min":0.68,"max":0.75}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.indian.modern", "family": "bath", "style": "modern", "label": "Indian WC",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.58,"depth":0.68}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.58,"min":0.55,"max":0.62},"depth":{"default":0.68,"min":0.63,"max":0.73}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.indian.classic", "family": "bath", "style": "classic", "label": "Indian WC",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.58,"depth":0.68}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.58,"min":0.55,"max":0.62},"depth":{"default":0.68,"min":0.63,"max":0.73}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.indian.regular", "family": "bath", "style": "regular", "label": "Indian WC",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.58,"depth":0.68}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.58,"min":0.55,"max":0.62},"depth":{"default":0.68,"min":0.63,"max":0.73}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.basin.modern", "family": "bath", "style": "modern", "label": "Basin & mirror",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.64,"depth":0.48}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.64,"min":0.5,"max":0.9},"depth":{"default":0.48,"min":0.45,"max":0.55}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.basin.classic", "family": "bath", "style": "classic", "label": "Basin & mirror",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.64,"depth":0.48}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.64,"min":0.5,"max":0.9},"depth":{"default":0.48,"min":0.45,"max":0.55}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.basin.regular", "family": "bath", "style": "regular", "label": "Basin & mirror",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.64,"depth":0.48}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.64,"min":0.5,"max":0.9},"depth":{"default":0.48,"min":0.45,"max":0.55}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.shower.modern", "family": "bath", "style": "modern", "label": "Shower & floor trap",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":1,"depth":1}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":1,"min":0.9,"max":1.5},"depth":{"default":1,"min":0.9,"max":1.6},"slope":{"default":0.015,"min":0.01,"max":0.02}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.shower.classic", "family": "bath", "style": "classic", "label": "Shower & floor trap",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":1,"depth":1}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":1,"min":0.9,"max":1.5},"depth":{"default":1,"min":0.9,"max":1.6},"slope":{"default":0.015,"min":0.01,"max":0.02}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.shower.regular", "family": "bath", "style": "regular", "label": "Shower & floor trap",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":1,"depth":1}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":1,"min":0.9,"max":1.5},"depth":{"default":1,"min":0.9,"max":1.6},"slope":{"default":0.015,"min":0.01,"max":0.02}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.geyser.modern", "family": "bath", "style": "modern", "label": "Storage geyser",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.35,"depth":0.37}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":0.35,"min":0.35,"max":0.35},"depth":{"default":0.37,"min":0.37,"max":0.37},"height":{"default":2.15,"min":1.9,"max":2.4}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.geyser.classic", "family": "bath", "style": "classic", "label": "Storage geyser",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.35,"depth":0.37}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":0.35,"min":0.35,"max":0.35},"depth":{"default":0.37,"min":0.37,"max":0.37},"height":{"default":2.15,"min":1.9,"max":2.4}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.geyser.regular", "family": "bath", "style": "regular", "label": "Storage geyser",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.35,"depth":0.37}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":0.35,"min":0.35,"max":0.35},"depth":{"default":0.37,"min":0.37,"max":0.37},"height":{"default":2.15,"min":1.9,"max":2.4}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.rail.modern", "family": "bath", "style": "modern", "label": "Towel rail",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.58,"depth":0.11}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":0.58,"min":0.45,"max":0.8},"depth":{"default":0.11,"min":0.11,"max":0.11},"height":{"default":1.27,"min":1,"max":1.5}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.rail.classic", "family": "bath", "style": "classic", "label": "Towel rail",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.58,"depth":0.11}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":0.58,"min":0.45,"max":0.8},"depth":{"default":0.11,"min":0.11,"max":0.11},"height":{"default":1.27,"min":1,"max":1.5}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "bath.rail.regular", "family": "bath", "style": "regular", "label": "Towel rail",
+    "roomTypes": ["bathroom","toilet"],
+    "footprint": {"width":0.58,"depth":0.11}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":0.58,"min":0.45,"max":0.8},"depth":{"default":0.11,"min":0.11,"max":0.11},"height":{"default":1.27,"min":1,"max":1.5}},
+    "source": "Parts-library catalog outline · Bathroom"
+  },
+  {
+    "id": "furniture.bed.queen.modern", "family": "furniture", "style": "modern", "label": "Queen bed",
+    "roomTypes": ["bedroom"],
+    "footprint": {"width":1.5,"depth":1.95}, "clearance": {"front":0.9,"side":0.65,"back":0},
+    "parameters": {"width":{"default":1.5,"min":1.5,"max":1.52},"depth":{"default":1.95,"min":1.95,"max":1.98}},
+    "source": "H · Beds / Clearances / brief §6"
+  },
+  {
+    "id": "furniture.bed.queen.classic", "family": "furniture", "style": "classic", "label": "Queen bed",
+    "roomTypes": ["bedroom"],
+    "footprint": {"width":1.5,"depth":1.95}, "clearance": {"front":0.9,"side":0.65,"back":0},
+    "parameters": {"width":{"default":1.5,"min":1.5,"max":1.52},"depth":{"default":1.95,"min":1.95,"max":1.98}},
+    "source": "H · Beds / Clearances / brief §6"
+  },
+  {
+    "id": "furniture.bed.queen.regular", "family": "furniture", "style": "regular", "label": "Queen bed",
+    "roomTypes": ["bedroom"],
+    "footprint": {"width":1.5,"depth":1.95}, "clearance": {"front":0.9,"side":0.65,"back":0},
+    "parameters": {"width":{"default":1.5,"min":1.5,"max":1.52},"depth":{"default":1.95,"min":1.95,"max":1.98}},
+    "source": "H · Beds / Clearances / brief §6"
+  },
+  {
+    "id": "furniture.bed.king.modern", "family": "furniture", "style": "modern", "label": "King bed",
+    "roomTypes": ["bedroom"],
+    "footprint": {"width":1.8,"depth":1.95}, "clearance": {"front":0.9,"side":0.65,"back":0},
+    "parameters": {"width":{"default":1.8,"min":1.8,"max":1.83},"depth":{"default":1.95,"min":1.95,"max":1.98}},
+    "source": "H · Beds / Clearances / brief §6"
+  },
+  {
+    "id": "furniture.bed.king.classic", "family": "furniture", "style": "classic", "label": "King bed",
+    "roomTypes": ["bedroom"],
+    "footprint": {"width":1.8,"depth":1.95}, "clearance": {"front":0.9,"side":0.65,"back":0},
+    "parameters": {"width":{"default":1.8,"min":1.8,"max":1.83},"depth":{"default":1.95,"min":1.95,"max":1.98}},
+    "source": "H · Beds / Clearances / brief §6"
+  },
+  {
+    "id": "furniture.bed.king.regular", "family": "furniture", "style": "regular", "label": "King bed",
+    "roomTypes": ["bedroom"],
+    "footprint": {"width":1.8,"depth":1.95}, "clearance": {"front":0.9,"side":0.65,"back":0},
+    "parameters": {"width":{"default":1.8,"min":1.8,"max":1.83},"depth":{"default":1.95,"min":1.95,"max":1.98}},
+    "source": "H · Beds / Clearances / brief §6"
+  },
+  {
+    "id": "furniture.side.modern", "family": "furniture", "style": "modern", "label": "Bedside table",
+    "roomTypes": ["bedroom"],
+    "footprint": {"width":0.43,"depth":0.39}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.43,"min":0.35,"max":0.55},"depth":{"default":0.39,"min":0.34,"max":0.46}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.side.classic", "family": "furniture", "style": "classic", "label": "Bedside table",
+    "roomTypes": ["bedroom"],
+    "footprint": {"width":0.43,"depth":0.39}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.43,"min":0.35,"max":0.55},"depth":{"default":0.39,"min":0.34,"max":0.46}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.side.regular", "family": "furniture", "style": "regular", "label": "Bedside table",
+    "roomTypes": ["bedroom"],
+    "footprint": {"width":0.43,"depth":0.39}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.43,"min":0.35,"max":0.55},"depth":{"default":0.39,"min":0.34,"max":0.46}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.wardrobe.modern", "family": "furniture", "style": "modern", "label": "Wardrobe",
+    "roomTypes": ["bedroom","closet","utility","garage","laundry","other"],
+    "footprint": {"width":1.5,"depth":0.6}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":1.5,"min":0.9,"max":3},"depth":{"default":0.6,"min":0.6,"max":0.6},"height":{"default":2.15,"min":1.8,"max":2.55}},
+    "source": "Parts-library catalog outline · Furniture / H · Clearances"
+  },
+  {
+    "id": "furniture.wardrobe.classic", "family": "furniture", "style": "classic", "label": "Wardrobe",
+    "roomTypes": ["bedroom","closet","utility","garage","laundry","other"],
+    "footprint": {"width":1.5,"depth":0.6}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":1.5,"min":0.9,"max":3},"depth":{"default":0.6,"min":0.6,"max":0.6},"height":{"default":2.15,"min":1.8,"max":2.55}},
+    "source": "Parts-library catalog outline · Furniture / H · Clearances"
+  },
+  {
+    "id": "furniture.wardrobe.regular", "family": "furniture", "style": "regular", "label": "Wardrobe",
+    "roomTypes": ["bedroom","closet","utility","garage","laundry","other"],
+    "footprint": {"width":1.5,"depth":0.6}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":1.5,"min":0.9,"max":3},"depth":{"default":0.6,"min":0.6,"max":0.6},"height":{"default":2.15,"min":1.8,"max":2.55}},
+    "source": "Parts-library catalog outline · Furniture / H · Clearances"
+  },
+  {
+    "id": "furniture.dressing.modern", "family": "furniture", "style": "modern", "label": "Dressing unit",
+    "roomTypes": ["bedroom","closet"],
+    "footprint": {"width":0.76,"depth":0.42}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.76,"min":0.6,"max":0.95},"depth":{"default":0.42,"min":0.37,"max":0.5}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.dressing.classic", "family": "furniture", "style": "classic", "label": "Dressing unit",
+    "roomTypes": ["bedroom","closet"],
+    "footprint": {"width":0.76,"depth":0.42}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.76,"min":0.6,"max":0.95},"depth":{"default":0.42,"min":0.37,"max":0.5}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.dressing.regular", "family": "furniture", "style": "regular", "label": "Dressing unit",
+    "roomTypes": ["bedroom","closet"],
+    "footprint": {"width":0.76,"depth":0.42}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.76,"min":0.6,"max":0.95},"depth":{"default":0.42,"min":0.37,"max":0.5}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.sofa.modern", "family": "furniture", "style": "modern", "label": "Sofa",
+    "roomTypes": ["living","hall","great_room"],
+    "footprint": {"width":2.18,"depth":0.88}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":2.18,"min":1.58,"max":2.6},"depth":{"default":0.88,"min":0.81,"max":0.98}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.sofa.classic", "family": "furniture", "style": "classic", "label": "Sofa",
+    "roomTypes": ["living","hall","great_room"],
+    "footprint": {"width":2.18,"depth":0.88}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":2.18,"min":1.58,"max":2.6},"depth":{"default":0.88,"min":0.81,"max":0.98}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.sofa.regular", "family": "furniture", "style": "regular", "label": "Sofa",
+    "roomTypes": ["living","hall","great_room"],
+    "footprint": {"width":2.18,"depth":0.88}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":2.18,"min":1.58,"max":2.6},"depth":{"default":0.88,"min":0.81,"max":0.98}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.diwan.modern", "family": "furniture", "style": "modern", "label": "Diwan",
+    "roomTypes": ["living","hall","great_room","balcony","other"],
+    "footprint": {"width":2,"depth":0.82}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":2,"min":1.72,"max":2.25},"depth":{"default":0.82,"min":0.72,"max":0.96}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.diwan.classic", "family": "furniture", "style": "classic", "label": "Diwan",
+    "roomTypes": ["living","hall","great_room","balcony","other"],
+    "footprint": {"width":2,"depth":0.82}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":2,"min":1.72,"max":2.25},"depth":{"default":0.82,"min":0.72,"max":0.96}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.diwan.regular", "family": "furniture", "style": "regular", "label": "Diwan",
+    "roomTypes": ["living","hall","great_room","balcony","other"],
+    "footprint": {"width":2,"depth":0.82}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":2,"min":1.72,"max":2.25},"depth":{"default":0.82,"min":0.72,"max":0.96}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.centre.modern", "family": "furniture", "style": "modern", "label": "Centre table",
+    "roomTypes": ["living","hall","great_room","balcony","other"],
+    "footprint": {"width":1,"depth":0.57}, "clearance": {"front":0.9,"side":0.9,"back":0.9},
+    "parameters": {"width":{"default":1,"min":0.84,"max":1.2},"depth":{"default":0.57,"min":0.52,"max":0.72}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.centre.classic", "family": "furniture", "style": "classic", "label": "Centre table",
+    "roomTypes": ["living","hall","great_room","balcony","other"],
+    "footprint": {"width":1,"depth":0.57}, "clearance": {"front":0.9,"side":0.9,"back":0.9},
+    "parameters": {"width":{"default":1,"min":0.84,"max":1.2},"depth":{"default":0.57,"min":0.52,"max":0.72}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.centre.regular", "family": "furniture", "style": "regular", "label": "Centre table",
+    "roomTypes": ["living","hall","great_room","balcony","other"],
+    "footprint": {"width":1,"depth":0.57}, "clearance": {"front":0.9,"side":0.9,"back":0.9},
+    "parameters": {"width":{"default":1,"min":0.84,"max":1.2},"depth":{"default":0.57,"min":0.52,"max":0.72}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.tv.modern", "family": "furniture", "style": "modern", "label": "TV console",
+    "roomTypes": ["living","hall","great_room","bedroom"],
+    "footprint": {"width":1.74,"depth":0.39}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":1.74,"min":1.3,"max":2.6},"depth":{"default":0.39,"min":0.34,"max":0.52}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.tv.classic", "family": "furniture", "style": "classic", "label": "TV console",
+    "roomTypes": ["living","hall","great_room","bedroom"],
+    "footprint": {"width":1.74,"depth":0.39}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":1.74,"min":1.3,"max":2.6},"depth":{"default":0.39,"min":0.34,"max":0.52}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.tv.regular", "family": "furniture", "style": "regular", "label": "TV console",
+    "roomTypes": ["living","hall","great_room","bedroom"],
+    "footprint": {"width":1.74,"depth":0.39}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":1.74,"min":1.3,"max":2.6},"depth":{"default":0.39,"min":0.34,"max":0.52}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.dining.4.modern", "family": "furniture", "style": "modern", "label": "Dining for 4",
+    "roomTypes": ["dining","great_room"],
+    "footprint": {"width":1.35,"depth":2.072}, "clearance": {"front":0.9,"side":0.9,"back":0.9},
+    "parameters": {"width":{"default":1.35,"min":1.2,"max":1.5},"depth":{"default":0.9,"min":0.9,"max":0.9}},
+    "source": "Parts-library catalog outline · Furniture / H · Clearances"
+  },
+  {
+    "id": "furniture.dining.4.classic", "family": "furniture", "style": "classic", "label": "Dining for 4",
+    "roomTypes": ["dining","great_room"],
+    "footprint": {"width":1.35,"depth":2.072}, "clearance": {"front":0.9,"side":0.9,"back":0.9},
+    "parameters": {"width":{"default":1.35,"min":1.2,"max":1.5},"depth":{"default":0.9,"min":0.9,"max":0.9}},
+    "source": "Parts-library catalog outline · Furniture / H · Clearances"
+  },
+  {
+    "id": "furniture.dining.4.regular", "family": "furniture", "style": "regular", "label": "Dining for 4",
+    "roomTypes": ["dining","great_room"],
+    "footprint": {"width":1.35,"depth":2.072}, "clearance": {"front":0.9,"side":0.9,"back":0.9},
+    "parameters": {"width":{"default":1.35,"min":1.2,"max":1.5},"depth":{"default":0.9,"min":0.9,"max":0.9}},
+    "source": "Parts-library catalog outline · Furniture / H · Clearances"
+  },
+  {
+    "id": "furniture.dining.6.modern", "family": "furniture", "style": "modern", "label": "Dining for 6",
+    "roomTypes": ["dining","great_room"],
+    "footprint": {"width":2.972,"depth":2.072}, "clearance": {"front":0.9,"side":0.9,"back":0.9},
+    "parameters": {"width":{"default":1.8,"min":1.8,"max":1.8},"depth":{"default":0.9,"min":0.9,"max":0.9}},
+    "source": "Parts-library catalog outline · Furniture / H · Clearances"
+  },
+  {
+    "id": "furniture.dining.6.classic", "family": "furniture", "style": "classic", "label": "Dining for 6",
+    "roomTypes": ["dining","great_room"],
+    "footprint": {"width":2.972,"depth":2.072}, "clearance": {"front":0.9,"side":0.9,"back":0.9},
+    "parameters": {"width":{"default":1.8,"min":1.8,"max":1.8},"depth":{"default":0.9,"min":0.9,"max":0.9}},
+    "source": "Parts-library catalog outline · Furniture / H · Clearances"
+  },
+  {
+    "id": "furniture.dining.6.regular", "family": "furniture", "style": "regular", "label": "Dining for 6",
+    "roomTypes": ["dining","great_room"],
+    "footprint": {"width":2.972,"depth":2.072}, "clearance": {"front":0.9,"side":0.9,"back":0.9},
+    "parameters": {"width":{"default":1.8,"min":1.8,"max":1.8},"depth":{"default":0.9,"min":0.9,"max":0.9}},
+    "source": "Parts-library catalog outline · Furniture / H · Clearances"
+  },
+  {
+    "id": "furniture.pooja.floor.modern", "family": "furniture", "style": "modern", "label": "Floor mandir",
+    "roomTypes": ["pooja","living","hall","great_room"],
+    "footprint": {"width":0.9,"depth":0.41}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.9,"min":0.65,"max":1.25},"depth":{"default":0.41,"min":0.29,"max":0.51},"height":{"default":1.84,"min":1.32,"max":1.98}},
+    "source": "H · Pooja unit"
+  },
+  {
+    "id": "furniture.pooja.floor.classic", "family": "furniture", "style": "classic", "label": "Floor mandir",
+    "roomTypes": ["pooja","living","hall","great_room"],
+    "footprint": {"width":0.9,"depth":0.41}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.9,"min":0.65,"max":1.25},"depth":{"default":0.41,"min":0.29,"max":0.51},"height":{"default":1.84,"min":1.32,"max":1.98}},
+    "source": "H · Pooja unit"
+  },
+  {
+    "id": "furniture.pooja.floor.regular", "family": "furniture", "style": "regular", "label": "Floor mandir",
+    "roomTypes": ["pooja","living","hall","great_room"],
+    "footprint": {"width":0.9,"depth":0.41}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.9,"min":0.65,"max":1.25},"depth":{"default":0.41,"min":0.29,"max":0.51},"height":{"default":1.84,"min":1.32,"max":1.98}},
+    "source": "H · Pooja unit"
+  },
+  {
+    "id": "furniture.pooja.wall.modern", "family": "furniture", "style": "modern", "label": "Wall mandir",
+    "roomTypes": ["pooja","living","hall","great_room"],
+    "footprint": {"width":0.9,"depth":0.41}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.9,"min":0.65,"max":1.25},"depth":{"default":0.41,"min":0.29,"max":0.51},"height":{"default":1.32,"min":1.32,"max":1.98}},
+    "source": "H · Pooja unit"
+  },
+  {
+    "id": "furniture.pooja.wall.classic", "family": "furniture", "style": "classic", "label": "Wall mandir",
+    "roomTypes": ["pooja","living","hall","great_room"],
+    "footprint": {"width":0.9,"depth":0.41}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.9,"min":0.65,"max":1.25},"depth":{"default":0.41,"min":0.29,"max":0.51},"height":{"default":1.32,"min":1.32,"max":1.98}},
+    "source": "H · Pooja unit"
+  },
+  {
+    "id": "furniture.pooja.wall.regular", "family": "furniture", "style": "regular", "label": "Wall mandir",
+    "roomTypes": ["pooja","living","hall","great_room"],
+    "footprint": {"width":0.9,"depth":0.41}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":0.9,"min":0.65,"max":1.25},"depth":{"default":0.41,"min":0.29,"max":0.51},"height":{"default":1.32,"min":1.32,"max":1.98}},
+    "source": "H · Pooja unit"
+  },
+  {
+    "id": "furniture.study.modern", "family": "furniture", "style": "modern", "label": "Study table",
+    "roomTypes": ["study","bedroom","other","great_room"],
+    "footprint": {"width":1.25,"depth":0.62}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":1.25,"min":1.05,"max":1.8},"depth":{"default":0.62,"min":0.55,"max":0.76}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.study.classic", "family": "furniture", "style": "classic", "label": "Study table",
+    "roomTypes": ["study","bedroom","other","great_room"],
+    "footprint": {"width":1.25,"depth":0.62}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":1.25,"min":1.05,"max":1.8},"depth":{"default":0.62,"min":0.55,"max":0.76}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "furniture.study.regular", "family": "furniture", "style": "regular", "label": "Study table",
+    "roomTypes": ["study","bedroom","other","great_room"],
+    "footprint": {"width":1.25,"depth":0.62}, "clearance": {"front":0.9,"side":0,"back":0},
+    "parameters": {"width":{"default":1.25,"min":1.05,"max":1.8},"depth":{"default":0.62,"min":0.55,"max":0.76}},
+    "source": "Parts-library catalog outline · Furniture"
+  },
+  {
+    "id": "decor.fan.modern", "family": "decor", "style": "modern", "label": "Ceiling fan",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":1.2,"depth":1.2}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":1.2,"min":1.2,"max":1.2},"depth":{"default":1.2,"min":1.2,"max":1.2},"height":{"default":2.85,"min":2.81,"max":4.5}},
+    "source": "B · Habitable clear height / brief §6"
+  },
+  {
+    "id": "decor.fan.classic", "family": "decor", "style": "classic", "label": "Ceiling fan",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":1.2,"depth":1.2}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":1.2,"min":1.2,"max":1.2},"depth":{"default":1.2,"min":1.2,"max":1.2},"height":{"default":2.85,"min":2.81,"max":4.5}},
+    "source": "B · Habitable clear height / brief §6"
+  },
+  {
+    "id": "decor.fan.regular", "family": "decor", "style": "regular", "label": "Ceiling fan",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other","kitchen"],
+    "footprint": {"width":1.2,"depth":1.2}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":1.2,"min":1.2,"max":1.2},"depth":{"default":1.2,"min":1.2,"max":1.2},"height":{"default":2.85,"min":2.81,"max":4.5}},
+    "source": "B · Habitable clear height / brief §6"
+  },
+  {
+    "id": "decor.curtains.modern", "family": "decor", "style": "modern", "label": "Pleated curtains",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other"],
+    "footprint": {"width":1.8,"depth":0.16}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":1.8,"min":1.2,"max":3},"depth":{"default":0.16,"min":0.16,"max":0.16},"height":{"default":2.32,"min":2.15,"max":3}},
+    "source": "B · Window sill / brief §6"
+  },
+  {
+    "id": "decor.curtains.classic", "family": "decor", "style": "classic", "label": "Pleated curtains",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other"],
+    "footprint": {"width":1.8,"depth":0.16}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":1.8,"min":1.2,"max":3},"depth":{"default":0.16,"min":0.16,"max":0.16},"height":{"default":2.32,"min":2.15,"max":3}},
+    "source": "B · Window sill / brief §6"
+  },
+  {
+    "id": "decor.curtains.regular", "family": "decor", "style": "regular", "label": "Pleated curtains",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other"],
+    "footprint": {"width":1.8,"depth":0.16}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":1.8,"min":1.2,"max":3},"depth":{"default":0.16,"min":0.16,"max":0.16},"height":{"default":2.32,"min":2.15,"max":3}},
+    "source": "B · Window sill / brief §6"
+  },
+  {
+    "id": "decor.plant.modern", "family": "decor", "style": "modern", "label": "Indoor plant",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":0.66,"depth":0.66}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":0.66,"min":0.66,"max":0.66},"depth":{"default":0.66,"min":0.66,"max":0.66},"height":{"default":1.17,"min":0.84,"max":1.53}},
+    "source": "Parts-library catalog outline · Furniture / brief §6"
+  },
+  {
+    "id": "decor.plant.classic", "family": "decor", "style": "classic", "label": "Indoor plant",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":0.66,"depth":0.66}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":0.66,"min":0.66,"max":0.66},"depth":{"default":0.66,"min":0.66,"max":0.66},"height":{"default":1.17,"min":0.84,"max":1.53}},
+    "source": "Parts-library catalog outline · Furniture / brief §6"
+  },
+  {
+    "id": "decor.plant.regular", "family": "decor", "style": "regular", "label": "Indoor plant",
+    "roomTypes": ["living","bedroom","kitchen","dining","bathroom","toilet","hall","hallway","foyer","study","pooja","staircase","balcony","closet","utility","laundry","garage","great_room","other"],
+    "footprint": {"width":0.66,"depth":0.66}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":0.66,"min":0.66,"max":0.66},"depth":{"default":0.66,"min":0.66,"max":0.66},"height":{"default":1.17,"min":0.84,"max":1.53}},
+    "source": "Parts-library catalog outline · Furniture / brief §6"
+  },
+  {
+    "id": "decor.rug.modern", "family": "decor", "style": "modern", "label": "Block-print dhurrie",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other"],
+    "footprint": {"width":1.92,"depth":1.35}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":1.92,"min":0.8,"max":3.6},"depth":{"default":1.35,"min":0.65,"max":2.65}},
+    "source": "Parts-library catalog outline · Furniture / brief §6"
+  },
+  {
+    "id": "decor.rug.classic", "family": "decor", "style": "classic", "label": "Block-print dhurrie",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other"],
+    "footprint": {"width":1.92,"depth":1.35}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":1.92,"min":0.8,"max":3.6},"depth":{"default":1.35,"min":0.65,"max":2.65}},
+    "source": "Parts-library catalog outline · Furniture / brief §6"
+  },
+  {
+    "id": "decor.rug.regular", "family": "decor", "style": "regular", "label": "Block-print dhurrie",
+    "roomTypes": ["living","bedroom","dining","hall","hallway","foyer","study","pooja","closet","great_room","other"],
+    "footprint": {"width":1.92,"depth":1.35}, "clearance": {"front":0,"side":0,"back":0},
+    "parameters": {"width":{"default":1.92,"min":0.8,"max":3.6},"depth":{"default":1.35,"min":0.65,"max":2.65}},
+    "source": "Parts-library catalog outline · Furniture / brief §6"
+  }
+]
