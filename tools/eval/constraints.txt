@@ -1,0 +1,8 @@
+# Match the CPU baseline's renderer, vision operators and packaged OCR weights.
+Pillow==13.0.0
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+rapidocr==3.10.1
+onnxruntime==1.32.0
+shapely==2.2.0
+networkx==3.7

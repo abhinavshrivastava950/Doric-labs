@@ -1,0 +1,81 @@
+{
+  "dataset": "indian-v1",
+  "truth_sha256": "37fff6180913ef258625b1ea8818f1aa9e14c11d2458099cf3235ea8456fd9ff",
+  "metrics": {
+    "wall_precision": 0.712387,
+    "wall_recall": 0.546171,
+    "wall_f1": 0.618303,
+    "room_precision": 0.127346,
+    "room_recall": 0.135714,
+    "room_f1": 0.131397,
+    "door_precision": 0.003738,
+    "door_recall": 0.002857,
+    "door_f1": 0.003239,
+    "window_precision": 0.131054,
+    "window_recall": 0.076667,
+    "window_f1": 0.09674,
+    "ventilator_precision": 0.108108,
+    "ventilator_recall": 0.08,
+    "ventilator_f1": 0.091954,
+    "wall_position_error_m": 0.042689,
+    "room_area_error": 0.318189,
+    "room_name_accuracy": 0.873684,
+    "swing_accuracy": 0.0,
+    "scale_error": 0.212286,
+    "rooms_reachable": 0.0,
+    "plans_connected": 0.0,
+    "parse_success": 0.97
+  },
+  "support": {
+    "plans": 100,
+    "wall_truth": 7809.616,
+    "wall_hit": 4265.386,
+    "room_truth": 700,
+    "room_hit": 95,
+    "swing_total": 0,
+    "connected": 0,
+    "failed": 3
+  },
+  "confusion": {
+    "door": {
+      "door": 2,
+      "window": 0,
+      "ventilator": 0,
+      "opening": 0,
+      "none": 698
+    },
+    "window": {
+      "door": 1,
+      "window": 46,
+      "ventilator": 0,
+      "opening": 0,
+      "none": 553
+    },
+    "ventilator": {
+      "door": 0,
+      "window": 2,
+      "ventilator": 8,
+      "opening": 0,
+      "none": 90
+    },
+    "opening": {
+      "door": 0,
+      "window": 0,
+      "ventilator": 0,
+      "opening": 0,
+      "none": 0
+    },
+    "none": {
+      "door": 532,
+      "window": 303,
+      "ventilator": 66,
+      "opening": 0,
+      "none": 0
+    }
+  },
+  "failures": {
+    "50": "ZeroDivisionError at pipeline.plan_text:scale_from_room_sizes",
+    "61": "ZeroDivisionError at pipeline.plan_text:scale_from_room_sizes",
+    "93": "ValidationError at pipeline.cv_parser:_estimate_scale"
+  }
+}
