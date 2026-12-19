@@ -35,3 +35,40 @@ jobs:
           cache-dependency-path: services/api/requirements*.txt
       - run: pip install -r requirements-dev.txt
       - run: pytest -q
+
+  plan-accuracy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select the base branch benchmark and show baseline changes
+        env:
+          BASE_REF: ${{ github.base_ref || 'main' }}
+        run: |
+          git fetch --no-tags --depth=1 origin "refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"
+          base="origin/$BASE_REF"
+          baseline=tools/eval/baseline.json
+          entry=$(git ls-tree "$base" -- "$baseline")
+          if [[ -n "$entry" ]]; then
+            git show "$base:$baseline" > "$RUNNER_TEMP/base.json"
+          else
+            echo "::notice::Bootstrap benchmark. $base has no baseline. Review the initial baseline below."
+            cp "$baseline" "$RUNNER_TEMP/base.json"
+          fi
+          {
+            echo '### Baseline changes for review'
+            echo '```diff'
+            git diff "$base" HEAD -- "$baseline" tools/eval/baseline.md
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            services/api/requirements.txt
+            tools/eval/constraints.txt
+      - run: pip install -r services/api/requirements.txt -c tools/eval/constraints.txt
+      - run: python tools/eval/run.py
+      - run: cat reports/eval/results.md >> "$GITHUB_STEP_SUMMARY"
+      - run: python tools/eval/gate.py reports/eval/results.json --baseline "$RUNNER_TEMP/base.json"
