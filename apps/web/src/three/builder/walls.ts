@@ -1,10 +1,14 @@
 import { difference, intersection, union } from 'polyclip-ts'
 import { Vector2 } from 'three'
 import type { Level, Opening, Wall } from '../planjson.ts'
+import { structurePart } from '../parts/structure/index.ts'
+import { interiorEntry } from '../parts/interiors/index.ts'
+import type { Materials } from '../materials.ts'
 import { Solid, type Footprint, type XY } from './solid.ts'
 
 export function sill(opening: Opening, height: number) {
-  return opening.sill_m ?? (opening.type === 'window' ? Math.min(0.9, height - opening.height_m) : 0)
+  const preferred = opening.subtype === 'ventilator' ? 2.1 - opening.height_m : 0.9
+  return opening.sill_m ?? (opening.type === 'window' ? Math.max(0, Math.min(preferred, height - opening.height_m)) : 0)
 }
 
 export function wallRun(wall: Wall, level: Level, openings: Opening[]) {
@@ -21,7 +25,7 @@ export function wallRun(wall: Wall, level: Level, openings: Opening[]) {
   return { wall, start, end, length, direction, height, holes }
 }
 
-type Run = ReturnType<typeof wallRun>
+export type Run = ReturnType<typeof wallRun>
 type End = { direction: Vector2; radius: number; point: Vector2 }
 
 // Snap independent calculations of the same join to a micrometre.
@@ -50,7 +54,7 @@ function corner(a: End, b: End): XY[] | undefined {
   return ring
 }
 
-function footprint(runs: Run[], y: number, padding = 0): Footprint {
+function footprint(runs: Run[], y: number, padding = 0, plaster?: (run: Run) => number): Footprint {
   const pieces: Footprint = []
   const ends = new Map<string, End[]>()
   function join(end: End) {
@@ -67,7 +71,8 @@ function footprint(runs: Run[], y: number, padding = 0): Footprint {
   for (const run of runs) {
     const { direction, length, height, start, end } = run
     if (y >= height) continue
-    const radius = run.wall.thickness_m / 2 + padding
+    const radius = run.wall.thickness_m / 2 + padding - (plaster?.(run) ?? 0)
+    if (radius <= 0) continue
     function segment(a: number, b: number) {
       if (b - a < 1e-6) return
       const p = start.clone().addScaledVector(direction, a)
@@ -90,7 +95,12 @@ function footprint(runs: Run[], y: number, padding = 0): Footprint {
   return pieces.length ? union(pieces) : []
 }
 
-export function buildWalls(runs: Run[], rooms: Footprint, cut: number) {
+export function buildWalls(runs: Run[], rooms: Footprint, cut: number, inside: Map<Run, number>, m: Materials) {
+  const externalPart = structurePart('wall.external.' + m.style)
+  const partition = structurePart('wall.partition.' + m.style)
+  const inner = interiorEntry('wall.emulsion.' + m.style).parameters.depth.default
+  const outer = Number(externalPart.params.plaster.default)
+  const core = new Solid()
   const heights = new Set([0])
   for (const run of runs) {
     heights.add(Math.min(cut, run.height))
@@ -101,6 +111,20 @@ export function buildWalls(runs: Run[], rooms: Footprint, cut: number) {
   }
 
   const walls = new Solid()
+  const exterior = new Solid()
+  const external = runs.filter(r => r.wall.kind === 'exterior')
+  function plaster([x, z]: XY, [u, v]: XY) {
+    for (const run of external) {
+      const { direction, start, length, wall } = run
+      const sign = inside.get(run)
+      if (!sign || Math.abs(direction.x * (v - z) - direction.y * (u - x)) > 1e-5) continue
+      const mid = new Vector2((x + u) / 2, (z + v) / 2).sub(start)
+      const along = direction.dot(mid)
+      if (along < -0.001 || along > length + 0.001) continue
+      if (Math.abs(direction.cross(mid) * sign + wall.thickness_m / 2) < 1e-5) return exterior
+    }
+    return walls
+  }
   const bands = [...heights].sort((a, b) => a - b)
   let previous: Footprint = []
   let base: Footprint = []
@@ -110,10 +134,20 @@ export function buildWalls(runs: Run[], rooms: Footprint, cut: number) {
     if (!i) base = current
     // Only expose the difference between consecutive slices. This avoids
     // internal caps and coplanar faces even where two walls cross.
-    if (previous.length) walls.cap(difference(previous, current), y, true)
+    if (previous.length) {
+      const cap = difference(previous, current)
+      if (y === cut) {
+        // Expose masonry only on the section face. PlanJSON already includes
+        // both skins in the wall thickness, so inset the core within the cap.
+        const masonry = footprint(runs, bands[i - 1], 0, run =>
+          run.wall.kind === 'exterior' ? (inner + outer) / 2 : inner)
+        core.cap(intersection(cap, masonry), y, true)
+        walls.cap(difference(cap, masonry), y, true)
+      } else walls.cap(cap, y, true)
+    }
     if (current.length) {
       walls.cap(difference(current, previous), y, false)
-      walls.sides(current, y, next)
+      walls.sides(current, y, next, plaster)
     }
     previous = current
   }
@@ -121,5 +155,9 @@ export function buildWalls(runs: Run[], rooms: Footprint, cut: number) {
   const backing = footprint(runs, -1)
   const thresholds = difference(backing, base)
   const skirting = intersection(rooms, difference(footprint(runs, 0, 0.016), base))
-  return { walls, base, backing, thresholds, skirting }
+  const shell = walls.mesh('Walls', m.structure.innerPlaster)
+  shell.userData.catalogId = partition.id
+  shell.add(exterior.mesh(externalPart.id, m.structure.outerPlaster))
+  if (Number.isFinite(cut)) shell.add(core.mesh('Masonry', m.structure.masonry!))
+  return { shell, base, backing, thresholds, skirting }
 }

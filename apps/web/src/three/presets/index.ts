@@ -1,8 +1,8 @@
-import type { StylePreset } from '../materials.ts'
-import { surface, type Floor } from '../parts/interiors/surfaces.ts'
+import type { Floor } from '../parts/interiors/surfaces.ts'
 import type { Room } from '../planjson.ts'
 
 export type Style = 'modern' | 'classic' | 'regular'
+export const defaultStyle: Style = 'modern'
 
 interface Palette {
   floor: Floor
@@ -42,10 +42,8 @@ function preset(style: Style) {
   const name = `indian-${style}` as const
   return {
     ...p, style, name,
-    // The v1 viewer uses "oak" as its swatch colour. The factory supplies the actual floor.
-    oak: style === 'classic' ? '#f0e2ce' : '#e1e0db', joinery: p.wood, stone: '#adafa9',
-    floorMaterial: (wet: boolean) => surface(wet ? 'antiSkid' : p.floor, style),
-  } satisfies Palette & StylePreset & { style: Style }
+    oak: style === 'classic' ? '#f0e2ce' : '#e1e0db',
+  }
 }
 
 export const indianModern = preset('modern')
@@ -57,7 +55,9 @@ export type IndianPreset = typeof indianModern
 export function defaultFloor(room: Room['type'], style: Style): Floor {
   switch (room) {
     case 'bathroom': case 'toilet': case 'laundry': case 'balcony': return 'antiSkid'
-    case 'garage': case 'utility': case 'staircase': return 'kota'
+    case 'garage': case 'utility': return 'kota'
+    case 'staircase': return 'granite'
+    case 'living': case 'great_room': return style === 'regular' ? 'vitrified600' : 'vitrified800'
     case 'kitchen': return style === 'modern' ? 'vitrified1200' : 'vitrified600'
     default: return indianPresets[style].floor
   }
