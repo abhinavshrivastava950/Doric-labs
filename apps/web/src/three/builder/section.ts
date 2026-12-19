@@ -73,6 +73,7 @@ export function section(group: Group, height: number) {
       remove.push(mesh)
     } else if (bounds.max.y > cut) {
       mesh.geometry = belowCut(geometry, cut)
+      if (mesh.geometry !== geometry) geometry.dispose()
       const positions = mesh.geometry.attributes.position
       for (let i = 0; i < positions.count; i++) {
         if (positions.getY(i) > cut) positions.setY(i, cut)

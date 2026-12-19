@@ -110,10 +110,12 @@ export function stairAssembly(stair: Stair, rise: number, cut: number, m: Materi
   // The catalog origin is the first riser. Fit the whole flight, including
   // the nosings and return, in the oriented plan envelope.
   const box = new Box3().setFromObject(unit)
+  const extent = box.getSize(new Vector3())
+  if (!(extent.x > 0 && extent.z > 0)) return
   const group = new Group()
   group.name = stair.id
   group.userData.catalogId = part.id
-  unit.scale.set(size.x / (box.max.x - box.min.x), rise / height, size.y / (box.max.z - box.min.z))
+  unit.scale.set(size.x / extent.x, rise / height, size.y / extent.z)
   unit.position.set(bounds.min.x - box.min.x * unit.scale.x, 0, bounds.min.y - box.min.z * unit.scale.z)
   group.add(unit)
   group.rotation.y = -angle

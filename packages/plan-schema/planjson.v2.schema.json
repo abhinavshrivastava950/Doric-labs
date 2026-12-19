@@ -1,0 +1,416 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doriclabs.tech/schemas/planjson/2.0",
+  "title": "PlanJSON v2",
+  "description": "A floor plan as structured data. This is the contract between plan parsing (services/api) and the 3D builder (apps/web). Units are meters. Plan space: x points right and y points down the page, matching image coordinates. The 3D builder maps plan (x, y) to three.js (x, elevation, y) with Y up.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "units", "source", "levels", "walls", "openings", "rooms", "meta"],
+  "properties": {
+    "schema_version": { "const": "2.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string" },
+    "units": { "const": "m" },
+    "source": {
+      "description": "Where the plan came from and how scale was determined.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pixels_per_meter", "scale_method", "scale_confidence"],
+      "properties": {
+        "image_width_px": { "type": "integer", "minimum": 1 },
+        "image_height_px": { "type": "integer", "minimum": 1 },
+        "pixels_per_meter": { "type": "number", "exclusiveMinimum": 0 },
+        "scale_method": {
+          "enum": ["dimension_text", "door_width", "room_dimensions", "user", "default", "heuristic"],
+          "description": "Scale provenance. A heuristic is an estimate inferred from plan features."
+        },
+        "scale_confidence": { "$ref": "#/$defs/confidence" }
+      }
+    },
+    "levels": {
+      "description": "One or more building levels, located by floor elevation in metres.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "index", "elevation_m", "height_m"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string", "description": "Display label such as Ground, First or Terrace." },
+          "elevation_m": { "type": "number", "description": "Top of this level's floor slab above ground." },
+          "height_m": { "type": "number", "exclusiveMinimum": 0, "description": "Floor-to-ceiling height. Default 2.8." },
+          "slab_thickness_m": { "type": "number", "minimum": 0, "default": 0.15, "description": "Thickness of this level's floor slab." },
+          "index": { "type": "integer", "description": "Storey number, zero at ground and negative below ground." },
+          "floor_to_floor_m": { "$ref": "#/$defs/positive", "description": "Vertical distance to the next floor surface, including the slab above." },
+          "plinth_height_m": { "$ref": "#/$defs/distance", "description": "Ground-floor height above local finished grade." },
+          "lintel_level_m": { "$ref": "#/$defs/positive", "description": "Lintel soffit height above this floor." }
+        }
+      }
+    },
+    "walls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "level_id", "start", "end", "thickness_m", "kind"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "level_id": { "$ref": "#/$defs/id" },
+          "start": { "$ref": "#/$defs/point" },
+          "end": { "$ref": "#/$defs/point" },
+          "thickness_m": { "type": "number", "exclusiveMinimum": 0, "description": "Total thickness, centered on the start-end line." },
+          "height_m": { "type": ["number", "null"], "exclusiveMinimum": 0, "description": "null means the full level height." },
+          "kind": { "enum": ["exterior", "interior", "partition"] },
+          "confidence": { "$ref": "#/$defs/confidence" }
+        }
+      }
+    },
+    "openings": {
+      "description": "Doors, windows and plain openings. Each sits in exactly one wall.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "level_id", "wall_id", "type", "position_m", "width_m", "height_m"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "level_id": { "$ref": "#/$defs/id", "description": "Same level as the host wall." },
+          "wall_id": { "$ref": "#/$defs/id" },
+          "type": { "enum": ["door", "window", "opening"] },
+          "subtype": {
+            "enum": ["single", "double", "sliding", "folding", "pocket", "casement", "fixed", "ventilator", "french", "arch"],
+            "description": "Picks the asset from the library. Omitted means the builder chooses the default for the type."
+          },
+          "position_m": { "type": "number", "minimum": 0, "description": "Distance along the wall from wall.start to the opening's center." },
+          "width_m": { "type": "number", "exclusiveMinimum": 0 },
+          "height_m": { "type": "number", "exclusiveMinimum": 0 },
+          "sill_m": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Bottom of the opening above the floor. 0 for doors; about 0.9 for windows."
+          },
+          "hinge": { "enum": ["start", "end"], "description": "Doors: the jamb (nearer wall.start or wall.end) the leaf hinges on." },
+          "swing_side": {
+            "enum": ["left", "right"],
+            "description": "Doors: the side the leaf opens into, as seen on the plan from above while facing from wall.start toward wall.end. With y pointing down the page, 'right' of a wall running in +x is the +y side."
+          },
+          "confidence": { "$ref": "#/$defs/confidence" },
+          "code": { "$ref": "#/$defs/id", "description": "Printed opening code such as D1, W2 or V1." },
+          "use": {
+            "enum": ["main", "bedroom", "bath", "kitchen", "balcony", "pooja", "other"],
+            "description": "Opening purpose for sizing and part selection."
+          },
+          "rooms": {
+            "description": "Same-level room IDs found geometrically on either side, excluding outdoors.",
+            "type": "array",
+            "items": { "$ref": "#/$defs/id" },
+            "uniqueItems": true,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "rooms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "level_id", "type", "polygon"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "level_id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string", "description": "Label as written on the plan, e.g. 'Master Bedroom'." },
+          "type": { "enum": ["living", "bedroom", "kitchen", "dining", "bathroom", "toilet", "hall", "hallway", "foyer", "study", "pooja", "staircase", "balcony", "closet", "utility", "laundry", "garage", "great_room", "other"] },
+          "polygon": { "$ref": "#/$defs/polygon", "description": "Outline along the inner wall faces." },
+          "area_m2": { "type": "number", "minimum": 0 },
+          "confidence": { "$ref": "#/$defs/confidence" },
+          "use": {
+            "description": "Functional flags in addition to the primary room type.",
+            "type": "array",
+            "items": { "enum": ["wc", "bath", "store", "pooja", "utility", "cooking", "dining", "sleeping", "living", "parking", "laundry"] },
+            "uniqueItems": true
+          },
+          "floor_finish": { "$ref": "#/$defs/id", "description": "Floor part ID in the interiors catalog." },
+          "adjacent_room_ids": {
+            "description": "Other rooms sharing a boundary on this level, even without a doorway.",
+            "type": "array",
+            "items": { "$ref": "#/$defs/id" },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "stairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "level_id", "type", "polygon"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "level_id": { "$ref": "#/$defs/id", "description": "Level at the foot of the stair." },
+          "type": { "enum": ["straight", "l_shaped", "dog_legged", "spiral"], "description": "Stair layout in plan." },
+          "polygon": { "$ref": "#/$defs/polygon", "description": "Footprint including landings." },
+          "up_direction": { "$ref": "#/$defs/point", "description": "Unit vector in plan space pointing up the first flight." },
+          "to_level_id": { "$ref": "#/$defs/id", "description": "Upper landing level, above the lower landing." },
+          "risers": { "type": "integer", "minimum": 1, "description": "Total riser count between landings across all flights." },
+          "riser_m": { "type": "number", "minimum": 0.15, "maximum": 0.19, "description": "Rise of one step." },
+          "tread_m": { "type": "number", "minimum": 0.25, "description": "Horizontal going of one step." },
+          "width_m": { "$ref": "#/$defs/positive", "description": "Clear width of a flight." },
+          "handedness": { "enum": ["cw", "ccw"], "description": "Turn direction when ascending, viewed from above." }
+        }
+      }
+    },
+    "annotations": {
+      "description": "Text found on the plan (room names, dimensions). Used by the 2D fix editor and debugging; ignored by the 3D builder.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "position"],
+        "properties": {
+          "text": { "type": "string" },
+          "position": { "$ref": "#/$defs/point" },
+          "kind": { "enum": ["room_name", "dimension", "other"] }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created_at", "pipeline_version"],
+      "properties": {
+        "created_at": { "type": "string", "format": "date-time" },
+        "pipeline_version": { "type": "string" },
+        "llm_calls": { "type": "integer", "minimum": 0, "description": "Number of LLM/VLM calls used to produce this plan. Target average < 0.3." },
+        "warnings": { "type": "array", "items": { "type": "string" } },
+        "north_deg": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 360,
+          "description": "Clockwise angle from page up to north in degrees."
+        }
+      }
+    },
+    "entrance_opening_id": { "$ref": "#/$defs/id", "description": "ID of the principal floor-level door or plain passage on an exterior wall." },
+    "structure": {
+      "description": "Structural elements for rendering and review.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "description": "Vertical supports.",
+          "type": "array",
+          "items": {
+            "description": "Column rising from its base level.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["position", "size"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id", "description": "Plan-wide unique element ID." },
+              "level_id": { "$ref": "#/$defs/id", "description": "Level containing this element." },
+              "position": { "$ref": "#/$defs/point", "description": "Centre of the column." },
+              "size": { "$ref": "#/$defs/size", "description": "Column section." }
+            }
+          }
+        },
+        "beams": {
+          "description": "Beams located on individual levels.",
+          "type": "array",
+          "items": {
+            "description": "Straight beam centreline.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["level_id", "start", "end", "size"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id", "description": "Plan-wide unique element ID." },
+              "level_id": { "$ref": "#/$defs/id", "description": "Level containing this element." },
+              "start": { "$ref": "#/$defs/point", "description": "Beam start." },
+              "end": { "$ref": "#/$defs/point", "description": "Beam end." },
+              "size": { "$ref": "#/$defs/size", "description": "Beam section." }
+            }
+          }
+        },
+        "plinth_beam": { "$ref": "#/$defs/size", "description": "Common plinth beam section at ground level." },
+        "lintel_band": { "$ref": "#/$defs/size", "description": "Continuous band section at the lintel datum." },
+        "chajjas": {
+          "description": "Sunshades above openings.",
+          "type": "array",
+          "items": {
+            "description": "Projecting shade.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["opening_id", "projection_m"],
+            "properties": {
+              "opening_id": { "$ref": "#/$defs/id", "description": "Shaded opening ID." },
+              "projection_m": { "$ref": "#/$defs/positive", "description": "Projection beyond the exterior wall face." }
+            }
+          }
+        }
+      }
+    },
+    "roof": {
+      "description": "One roof record per exposed top level.",
+      "type": "array",
+      "items": {
+        "description": "Roof or terrace surface.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["level_id", "type"],
+        "properties": {
+          "level_id": { "$ref": "#/$defs/id", "description": "Level at the roof surface." },
+          "type": { "enum": ["flat", "sloped"], "description": "Roof geometry." },
+          "parapet_height_m": { "$ref": "#/$defs/distance", "description": "Parapet above the roof surface." },
+          "mumty": { "$ref": "#/$defs/polygon", "description": "Footprint of the rooftop stair enclosure." },
+          "water_tank": {
+            "description": "Rooftop water tank.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["position", "capacity_l"],
+            "properties": {
+              "position": { "$ref": "#/$defs/point", "description": "Tank centre." },
+              "capacity_l": { "$ref": "#/$defs/positive", "description": "Capacity in litres." }
+            }
+          }
+        }
+      }
+    },
+    "site": {
+      "description": "Site geometry in the building's plan coordinates.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "plot": { "$ref": "#/$defs/polygon", "description": "Plot boundary." },
+        "setbacks": {
+          "description": "Clearances to plot boundaries, facing the plot from the front.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "front_m": { "$ref": "#/$defs/distance", "description": "Setback at the front boundary." },
+            "rear_m": { "$ref": "#/$defs/distance", "description": "Setback at the rear boundary." },
+            "left_m": { "$ref": "#/$defs/distance", "description": "Setback at the left boundary." },
+            "right_m": { "$ref": "#/$defs/distance", "description": "Setback at the right boundary." }
+          }
+        },
+        "compound_wall": {
+          "description": "Boundary wall along the plot perimeter.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height_m": { "$ref": "#/$defs/positive", "description": "Height above grade." },
+            "gates": {
+              "description": "Openings in the compound wall.",
+              "type": "array",
+              "items": {
+                "description": "Site entrance.",
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["width_m", "type"],
+                "properties": {
+                  "width_m": { "$ref": "#/$defs/positive", "description": "Clear gate width." },
+                  "type": { "enum": ["single", "double", "sliding", "folding"], "description": "Gate mechanism." },
+                  "edge_index": { "type": "integer", "minimum": 0, "description": "Zero-based start vertex of the plot edge." },
+                  "position_m": { "$ref": "#/$defs/distance", "description": "Gate centre along the edge from its start vertex." }
+                },
+                "dependentRequired": { "edge_index": ["position_m"], "position_m": ["edge_index"] }
+              }
+            }
+          }
+        },
+        "parking": { "$ref": "#/$defs/polygon", "description": "Parking area outline." },
+        "planting": {
+          "description": "Landscaped areas.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/polygon", "description": "Planting bed outline." }
+        }
+      }
+    },
+    "style": {
+      "description": "Rendering preferences.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preset": { "enum": ["modern", "classic", "regular"], "description": "Default catalog style." },
+        "parts": {
+          "description": "Explicit part overrides keyed by element ID.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/id" },
+          "additionalProperties": { "$ref": "#/$defs/id", "description": "Catalog part ID." }
+        }
+      }
+    },
+    "kitchen_runs": {
+      "description": "Countertop runs along walls.",
+      "type": "array",
+      "items": {
+        "description": "A contiguous kitchen platform.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["wall_id", "start_m", "end_m", "platform_height_m"],
+        "properties": {
+          "wall_id": { "$ref": "#/$defs/id", "description": "Supporting wall ID." },
+          "start_m": { "$ref": "#/$defs/distance", "description": "Run start measured from wall.start." },
+          "end_m": { "$ref": "#/$defs/positive", "description": "Run end measured from wall.start." },
+          "platform_height_m": { "$ref": "#/$defs/positive", "description": "Worktop surface above the floor." }
+        }
+      }
+    },
+    "findings": {
+      "description": "Rules engine results with source attribution.",
+      "type": "array",
+      "items": {
+        "description": "A serialized rules Finding.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule_id", "tier", "severity", "message", "element_ids", "source_section", "profile", "code_edition", "clause"],
+        "properties": {
+          "rule_id": { "$ref": "#/$defs/id", "description": "Stable rule identifier." },
+          "tier": {
+            "enum": ["integrity", "bye_law", "structural", "practice", "vastu"],
+            "description": "Rule group used to classify the finding."
+          },
+          "severity": { "enum": ["error", "warning", "info"], "description": "Result severity." },
+          "message": { "$ref": "#/$defs/id", "description": "Human-readable explanation." },
+          "element_ids": {
+            "description": "Affected plan elements, empty for a plan-wide result.",
+            "type": "array",
+            "items": { "$ref": "#/$defs/id" }
+          },
+          "source_section": { "$ref": "#/$defs/id", "description": "Reference section or document anchor." },
+          "profile": { "$ref": "#/$defs/id", "description": "Rules profile name." },
+          "code_edition": { "$ref": "#/$defs/id", "description": "Applicable code edition." },
+          "clause": { "type": ["string", "null"], "description": "Specific clause when available." }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "minLength": 1 },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+    },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "positive": { "type": "number", "exclusiveMinimum": 0 },
+    "distance": { "type": "number", "minimum": 0 },
+    "polygon": {
+      "description": "Plan vertices in either winding, without repeating the first vertex.",
+      "type": "array",
+      "minItems": 3,
+      "items": { "$ref": "#/$defs/point" }
+    },
+    "size": {
+      "description": "Rectangular cross-section in metres.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width_m", "depth_m"],
+      "properties": {
+        "width_m": { "$ref": "#/$defs/positive", "description": "Column span along x or beam width across its axis." },
+        "depth_m": { "$ref": "#/$defs/positive", "description": "Column span along y or vertical depth of a beam." }
+      }
+    }
+  }
+}

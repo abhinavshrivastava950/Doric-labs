@@ -1,0 +1,448 @@
+{
+  "schema_version": "2.0",
+  "id": "example-simple-house",
+  "name": "Simple 2-bedroom house (hand-made fixture)",
+  "units": "m",
+  "source": {
+    "image_width_px": 1000,
+    "image_height_px": 800,
+    "pixels_per_meter": 100.0,
+    "scale_method": "user",
+    "scale_confidence": 1.0
+  },
+  "levels": [
+    {
+      "id": "L0",
+      "name": "Ground floor",
+      "elevation_m": 0.0,
+      "height_m": 2.8,
+      "slab_thickness_m": 0.15,
+      "index": 0,
+      "floor_to_floor_m": 2.95
+    }
+  ],
+  "walls": [
+    {
+      "id": "w_top",
+      "level_id": "L0",
+      "start": {
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "x": 10,
+        "y": 0
+      },
+      "thickness_m": 0.23,
+      "height_m": null,
+      "kind": "exterior",
+      "confidence": 1.0
+    },
+    {
+      "id": "w_right",
+      "level_id": "L0",
+      "start": {
+        "x": 10,
+        "y": 0
+      },
+      "end": {
+        "x": 10,
+        "y": 8
+      },
+      "thickness_m": 0.23,
+      "height_m": null,
+      "kind": "exterior",
+      "confidence": 1.0
+    },
+    {
+      "id": "w_bottom",
+      "level_id": "L0",
+      "start": {
+        "x": 10,
+        "y": 8
+      },
+      "end": {
+        "x": 0,
+        "y": 8
+      },
+      "thickness_m": 0.23,
+      "height_m": null,
+      "kind": "exterior",
+      "confidence": 1.0
+    },
+    {
+      "id": "w_left",
+      "level_id": "L0",
+      "start": {
+        "x": 0,
+        "y": 8
+      },
+      "end": {
+        "x": 0,
+        "y": 0
+      },
+      "thickness_m": 0.23,
+      "height_m": null,
+      "kind": "exterior",
+      "confidence": 1.0
+    },
+    {
+      "id": "w_mid_h",
+      "level_id": "L0",
+      "start": {
+        "x": 0,
+        "y": 4.5
+      },
+      "end": {
+        "x": 10,
+        "y": 4.5
+      },
+      "thickness_m": 0.115,
+      "height_m": null,
+      "kind": "interior",
+      "confidence": 1.0
+    },
+    {
+      "id": "w_mid_v",
+      "level_id": "L0",
+      "start": {
+        "x": 6,
+        "y": 0
+      },
+      "end": {
+        "x": 6,
+        "y": 8
+      },
+      "thickness_m": 0.115,
+      "height_m": null,
+      "kind": "interior",
+      "confidence": 1.0
+    },
+    {
+      "id": "w_bath",
+      "level_id": "L0",
+      "start": {
+        "x": 4,
+        "y": 4.5
+      },
+      "end": {
+        "x": 4,
+        "y": 8
+      },
+      "thickness_m": 0.1,
+      "height_m": null,
+      "kind": "partition",
+      "confidence": 1.0
+    }
+  ],
+  "openings": [
+    {
+      "id": "d_main",
+      "wall_id": "w_top",
+      "type": "door",
+      "position_m": 3.0,
+      "width_m": 1.0,
+      "height_m": 2.1,
+      "sill_m": 0.0,
+      "confidence": 1.0,
+      "subtype": "single",
+      "hinge": "start",
+      "swing_side": "right",
+      "level_id": "L0"
+    },
+    {
+      "id": "op_kit",
+      "wall_id": "w_mid_v",
+      "type": "opening",
+      "position_m": 2.25,
+      "width_m": 1.2,
+      "height_m": 2.1,
+      "sill_m": 0.0,
+      "confidence": 1.0,
+      "level_id": "L0"
+    },
+    {
+      "id": "d_bed1",
+      "wall_id": "w_mid_h",
+      "type": "door",
+      "position_m": 2.0,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "sill_m": 0.0,
+      "confidence": 1.0,
+      "subtype": "single",
+      "hinge": "start",
+      "swing_side": "right",
+      "level_id": "L0"
+    },
+    {
+      "id": "d_bath",
+      "wall_id": "w_mid_h",
+      "type": "door",
+      "position_m": 5.0,
+      "width_m": 0.75,
+      "height_m": 2.1,
+      "sill_m": 0.0,
+      "confidence": 1.0,
+      "subtype": "single",
+      "hinge": "end",
+      "swing_side": "right",
+      "level_id": "L0"
+    },
+    {
+      "id": "d_bed2",
+      "wall_id": "w_mid_h",
+      "type": "door",
+      "position_m": 8.0,
+      "width_m": 0.9,
+      "height_m": 2.1,
+      "sill_m": 0.0,
+      "confidence": 1.0,
+      "subtype": "single",
+      "hinge": "start",
+      "swing_side": "right",
+      "level_id": "L0"
+    },
+    {
+      "id": "win_liv",
+      "wall_id": "w_left",
+      "type": "window",
+      "position_m": 5.75,
+      "width_m": 1.5,
+      "height_m": 1.2,
+      "sill_m": 0.9,
+      "confidence": 1.0,
+      "subtype": "casement",
+      "level_id": "L0"
+    },
+    {
+      "id": "win_kit",
+      "wall_id": "w_right",
+      "type": "window",
+      "position_m": 2.25,
+      "width_m": 1.2,
+      "height_m": 1.2,
+      "sill_m": 1.0,
+      "confidence": 1.0,
+      "subtype": "sliding",
+      "level_id": "L0"
+    },
+    {
+      "id": "win_bed1",
+      "wall_id": "w_bottom",
+      "type": "window",
+      "position_m": 8.0,
+      "width_m": 1.5,
+      "height_m": 1.2,
+      "sill_m": 0.9,
+      "confidence": 1.0,
+      "subtype": "casement",
+      "level_id": "L0"
+    },
+    {
+      "id": "win_bed2",
+      "wall_id": "w_bottom",
+      "type": "window",
+      "position_m": 2.0,
+      "width_m": 1.5,
+      "height_m": 1.2,
+      "sill_m": 0.9,
+      "confidence": 1.0,
+      "subtype": "casement",
+      "level_id": "L0"
+    },
+    {
+      "id": "vent_bath",
+      "wall_id": "w_bottom",
+      "type": "window",
+      "position_m": 5.0,
+      "width_m": 0.6,
+      "height_m": 0.45,
+      "sill_m": 1.8,
+      "confidence": 1.0,
+      "subtype": "ventilator",
+      "level_id": "L0"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "r_living",
+      "level_id": "L0",
+      "name": "Living Room",
+      "type": "living",
+      "polygon": [
+        {
+          "x": 0.115,
+          "y": 0.115
+        },
+        {
+          "x": 5.9425,
+          "y": 0.115
+        },
+        {
+          "x": 5.9425,
+          "y": 4.4425
+        },
+        {
+          "x": 0.115,
+          "y": 4.4425
+        }
+      ],
+      "area_m2": 25.22,
+      "confidence": 1.0
+    },
+    {
+      "id": "r_kitchen",
+      "level_id": "L0",
+      "name": "Kitchen / Dining",
+      "type": "kitchen",
+      "polygon": [
+        {
+          "x": 6.0575,
+          "y": 0.115
+        },
+        {
+          "x": 9.885,
+          "y": 0.115
+        },
+        {
+          "x": 9.885,
+          "y": 4.4425
+        },
+        {
+          "x": 6.0575,
+          "y": 4.4425
+        }
+      ],
+      "area_m2": 16.56,
+      "confidence": 1.0
+    },
+    {
+      "id": "r_bed1",
+      "level_id": "L0",
+      "name": "Bedroom 1",
+      "type": "bedroom",
+      "polygon": [
+        {
+          "x": 0.115,
+          "y": 4.5575
+        },
+        {
+          "x": 3.95,
+          "y": 4.5575
+        },
+        {
+          "x": 3.95,
+          "y": 7.885
+        },
+        {
+          "x": 0.115,
+          "y": 7.885
+        }
+      ],
+      "area_m2": 12.76,
+      "confidence": 1.0
+    },
+    {
+      "id": "r_bath",
+      "level_id": "L0",
+      "name": "Bath",
+      "type": "bathroom",
+      "polygon": [
+        {
+          "x": 4.05,
+          "y": 4.5575
+        },
+        {
+          "x": 5.9425,
+          "y": 4.5575
+        },
+        {
+          "x": 5.9425,
+          "y": 7.885
+        },
+        {
+          "x": 4.05,
+          "y": 7.885
+        }
+      ],
+      "area_m2": 6.3,
+      "confidence": 1.0
+    },
+    {
+      "id": "r_bed2",
+      "level_id": "L0",
+      "name": "Bedroom 2",
+      "type": "bedroom",
+      "polygon": [
+        {
+          "x": 6.0575,
+          "y": 4.5575
+        },
+        {
+          "x": 9.885,
+          "y": 4.5575
+        },
+        {
+          "x": 9.885,
+          "y": 7.885
+        },
+        {
+          "x": 6.0575,
+          "y": 7.885
+        }
+      ],
+      "area_m2": 12.74,
+      "confidence": 1.0
+    }
+  ],
+  "stairs": [],
+  "annotations": [
+    {
+      "text": "Living Room",
+      "position": {
+        "x": 3.0288,
+        "y": 2.2788
+      },
+      "kind": "room_name"
+    },
+    {
+      "text": "Kitchen / Dining",
+      "position": {
+        "x": 7.9712,
+        "y": 2.2788
+      },
+      "kind": "room_name"
+    },
+    {
+      "text": "Bedroom 1",
+      "position": {
+        "x": 2.0325,
+        "y": 6.2212
+      },
+      "kind": "room_name"
+    },
+    {
+      "text": "Bath",
+      "position": {
+        "x": 4.9962,
+        "y": 6.2212
+      },
+      "kind": "room_name"
+    },
+    {
+      "text": "Bedroom 2",
+      "position": {
+        "x": 7.9712,
+        "y": 6.2212
+      },
+      "kind": "room_name"
+    }
+  ],
+  "meta": {
+    "created_at": "2026-12-18T00:00:00Z",
+    "pipeline_version": "fixture",
+    "llm_calls": 0,
+    "warnings": []
+  }
+}

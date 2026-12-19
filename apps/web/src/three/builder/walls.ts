@@ -3,6 +3,7 @@ import { Vector2 } from 'three'
 import type { Level, Opening, Wall } from '../planjson.ts'
 import { structurePart } from '../parts/structure/index.ts'
 import { interiorEntry } from '../parts/interiors/index.ts'
+import type { Style } from '../presets/index.ts'
 import type { Materials } from '../materials.ts'
 import { Solid, type Footprint, type XY } from './solid.ts'
 
@@ -95,11 +96,18 @@ function footprint(runs: Run[], y: number, padding = 0, plaster?: (run: Run) => 
   return pieces.length ? union(pieces) : []
 }
 
+// Both static sections and live clipping need the same inset masonry face.
+export function sectionFaces(runs: Run[], y: number, style: Style, cap = footprint(runs, y)) {
+  const inner = interiorEntry('wall.emulsion.' + style).parameters.depth.default
+  const outer = Number(structurePart('wall.external.' + style).params.plaster.default)
+  const masonry = footprint(runs, y, 0, run =>
+    run.wall.kind === 'exterior' ? (inner + outer) / 2 : inner)
+  return { core: intersection(cap, masonry), plaster: difference(cap, masonry) }
+}
+
 export function buildWalls(runs: Run[], rooms: Footprint, cut: number, inside: Map<Run, number>, m: Materials) {
   const externalPart = structurePart('wall.external.' + m.style)
   const partition = structurePart('wall.partition.' + m.style)
-  const inner = interiorEntry('wall.emulsion.' + m.style).parameters.depth.default
-  const outer = Number(externalPart.params.plaster.default)
   const core = new Solid()
   const heights = new Set([0])
   for (const run of runs) {
@@ -117,11 +125,13 @@ export function buildWalls(runs: Run[], rooms: Footprint, cut: number, inside: M
     for (const run of external) {
       const { direction, start, length, wall } = run
       const sign = inside.get(run)
-      if (!sign || Math.abs(direction.x * (v - z) - direction.y * (u - x)) > 1e-5) continue
+      if (Math.abs(direction.x * (v - z) - direction.y * (u - x)) > 1e-5) continue
       const mid = new Vector2((x + u) / 2, (z + v) / 2).sub(start)
       const along = direction.dot(mid)
       if (along < -0.001 || along > length + 0.001) continue
-      if (Math.abs(direction.cross(mid) * sign + wall.thickness_m / 2) < 1e-5) return exterior
+      const across = direction.cross(mid)
+      const outside = sign ? -across * sign : Math.abs(across)
+      if (Math.abs(outside - wall.thickness_m / 2) < 1e-5) return exterior
     }
     return walls
   }
@@ -137,12 +147,9 @@ export function buildWalls(runs: Run[], rooms: Footprint, cut: number, inside: M
     if (previous.length) {
       const cap = difference(previous, current)
       if (y === cut) {
-        // Expose masonry only on the section face. PlanJSON already includes
-        // both skins in the wall thickness, so inset the core within the cap.
-        const masonry = footprint(runs, bands[i - 1], 0, run =>
-          run.wall.kind === 'exterior' ? (inner + outer) / 2 : inner)
-        core.cap(intersection(cap, masonry), y, true)
-        walls.cap(difference(cap, masonry), y, true)
+        const faces = sectionFaces(runs, bands[i - 1], m.style, cap)
+        core.cap(faces.core, y, true)
+        walls.cap(faces.plaster, y, true)
       } else walls.cap(cap, y, true)
     }
     if (current.length) {
