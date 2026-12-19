@@ -74,6 +74,9 @@ def scale_from_room_sizes(rooms: list[Room], texts: list[TextItem]) -> Optional[
         return None
     median = statistics.median(estimates)
     agreeing = [e for e in estimates if abs(e / median - 1) <= 0.15]
+    if not agreeing:
+        # An even number of estimates that disagree: the median lies between them.
+        return None
     ppm = sum(agreeing) / len(agreeing)
     confidence = 0.9 if len(agreeing) >= 2 else 0.7
     return ppm, confidence, len(agreeing)
