@@ -1,9 +1,9 @@
 # Builder assets
 
-The opening assemblies and oak, veneer and stone textures are generated locally
-by Doric Labs code in `src/three/assets/` and `src/three/materials.ts`. They are
-covered by the repository's MIT license. No third-party models, textures or
-HDRIs are used.
+Doric Labs generates the building components, fittings and surface textures
+locally in `src/three/parts/`, with assembly and custom geometry in
+`src/three/builder/`. The repository's MIT license covers these procedural
+assets. No third-party models, textures or HDRIs are used.
 
 # Site assets
 

@@ -12,17 +12,18 @@ export class Solid {
   private positions: number[] = []
   private uvs: number[] = []
 
-  sides(polygons: Footprint, bottom: number, top: number) {
+  sides(polygons: Footprint, bottom: number, top: number, finish?: (a: XY, b: XY) => Solid) {
     if (bottom === top) return
     for (const ring of polygons.flat()) {
       for (let i = 1; i < ring.length; i++) {
         const [x, z] = ring[i - 1], [u, v] = ring[i]
         const len = Math.hypot(u - x, v - z)
-        this.positions.push(
+        const target = finish?.(ring[i - 1], ring[i]) ?? this
+        target.positions.push(
           x, bottom, z, x, top, z, u, top, v,
           x, bottom, z, u, top, v, u, bottom, v,
         )
-        this.uvs.push(0, bottom, 0, top, len, top, 0, bottom, len, top, len, bottom)
+        target.uvs.push(0, bottom, 0, top, len, top, 0, bottom, len, top, len, bottom)
       }
     }
   }
