@@ -55,10 +55,20 @@ test('opening marks match type, preserve unique marks and reserve case collision
     { ...window, id: 'w1' },
     { ...door, id: 'passage', type: 'opening', subtype: undefined },
   ])
-  assert.deepEqual(rows.map(r => r.code), ['D2', 'D4', 'D5', 'D3', 'W1', 'V1', 'O2'])
+  assert.deepEqual(rows.map(r => r.code), ['D2', 'D3', 'D4', 'D5', 'W1', 'V1', 'O2'])
   assert.equal(new Set(rows.map(r => r.code)).size, rows.length)
   assert.equal(rows.find(r => r.code === 'V1').label, 'Ventilator')
   assert.equal(rows.find(r => r.code === 'D3').size, '700 × 2100')
+})
+
+test('marks sort numerically and unmarked sizes group at millimetre precision', () => {
+  const rows = openingSchedule([
+    ...['D10', 'D2', 'D1'].map(id => ({ ...example.openings[0], id })),
+    ...[1.2001, 1.2004, 1.2006].map((width_m, i) =>
+      ({ id: `window-${i}`, type: 'window', width_m, height_m: 1.2 + i * 0.0001 })),
+  ])
+  assert.deepEqual(rows.map(r => r.code), ['D1', 'D2', 'D10', 'W1', 'W2'])
+  assert.deepEqual(rows.slice(3).map(r => [r.size, r.quantity]), [['1200 × 1200', 2], ['1201 × 1200', 1]])
 })
 
 test('identical unmarked fittings share a row and retain the total quantity', () => {

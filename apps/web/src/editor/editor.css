@@ -1,0 +1,309 @@
+.project-downloads {
+  flex-wrap: wrap;
+}
+.project.editing {
+  padding-top: 1.6rem;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+.editing .project-layout {
+  grid-template-columns: minmax(0, 1fr) clamp(19rem, 26vw, 26rem);
+  grid-template-rows: auto auto 1fr;
+  gap: 1.3rem 1.6rem;
+}
+.edit-heading,
+.edit-actions,
+.drawing-tools,
+.drawing-footer,
+.editing :is(.edit-heading, .drafting, .edit-details) button {
+  display: flex;
+  align-items: center;
+}
+.edit-heading {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.workspace .edit-heading h1 {
+  font-size: clamp(2.3rem, 3vw, 3.5rem);
+  margin-top: 0.25rem;
+}
+.edit-actions,
+.drawing-tools {
+  gap: 0.28rem;
+}
+.editing :is(.edit-heading, .drafting, .edit-details) button {
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.55rem;
+  min-height: 2.55rem;
+  padding: 0.4rem 0.78rem;
+  font-weight: 650;
+  border-radius: var(--radius-control);
+}
+.editing :is(.edit-heading, .drafting, .edit-details) button:disabled {
+  opacity: 0.34;
+  cursor: default;
+}
+.editing :is(.edit-heading, .drafting, .edit-details) button:not(.app-link):enabled:hover {
+  background: var(--color-secondary);
+}
+.editing .edit-actions .app-link {
+  min-width: 6rem;
+  font-size: inherit;
+}
+.editing button svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  stroke-width: 1.75;
+}
+.drafting {
+  grid-row: 2 / 4;
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  height: clamp(36rem, 100svh - 16rem, 58rem);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+}
+.drawing-tools {
+  padding: 0.65rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.editing .drafting button[aria-pressed="true"],
+.editing .drafting button[aria-pressed="true"]:enabled:hover {
+  color: var(--color-card);
+  background: var(--color-foreground);
+}
+.drawing {
+  width: 100%;
+  height: 0;
+  flex: 1 1 0;
+  touch-action: none;
+  user-select: none;
+  background: radial-gradient(#615b4821 0.7px, transparent 0.9px) center / 16px 16px;
+  cursor: grab;
+}
+.drawing:focus-visible {
+  outline-offset: -3px;
+}
+.drawing[data-tool="select"] :is(.wall, .fitting, .handles) {
+  cursor: move;
+}
+.drawing[data-tool="select"] .space {
+  cursor: pointer;
+}
+.drawing:not([data-tool="pan"], [data-tool="select"]) {
+  cursor: crosshair;
+}
+.drawing .space polygon {
+  fill: #f7f4eb;
+}
+.drawing .space:nth-child(even) polygon {
+  fill: #f1eee5;
+}
+.drawing .space text {
+  fill: var(--color-foreground);
+}
+.drawing .space tspan {
+  fill: var(--color-muted-foreground);
+  font-family: var(--font-mono);
+}
+.drawing .space.selected polygon {
+  fill: #f2ded1;
+}
+.drawing .fitting {
+  color: #425f60;
+}
+.drawing .selected {
+  color: var(--color-accent);
+}
+@media (hover: hover) {
+  .drawing[data-tool="select"] .space:hover polygon {
+    fill: #f2ded1;
+  }
+  .drawing :is(.wall, .fitting):hover {
+    color: var(--color-accent);
+  }
+}
+.drawing-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 0.3rem 0.7rem 0.3rem 1.1rem;
+}
+.drawing-footer span {
+  margin-right: auto;
+  color: var(--color-muted-foreground);
+  font: 0.76rem/1.45 var(--font-mono);
+}
+.drawing-footer span::first-letter,
+.edit-details label::first-letter {
+  text-transform: uppercase;
+}
+.drawing-hint {
+  background: var(--color-secondary);
+  color: var(--color-muted-foreground);
+  padding: 0.8rem 1.1rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.drawing-hint strong,
+.edit-details .delete {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+.edit-details {
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+}
+.edit-details h2 {
+  font: 400 2.2rem/1.1 var(--font-display);
+  letter-spacing: -0.025em;
+}
+.edit-details label {
+  display: block;
+  min-width: 0;
+  font-size: 0.775rem;
+  font-weight: 600;
+}
+.edit-details p {
+  color: var(--color-muted-foreground);
+  line-height: 1.6;
+}
+.edit-details :is(input, select) {
+  display: block;
+  width: 100%;
+  min-height: 2.6rem;
+  background: var(--color-card);
+  font-size: 0.85rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--color-input);
+  border-radius: var(--radius-panel);
+  margin-top: 0.35rem;
+  font-weight: 500;
+}
+.edit-details form,
+.edit-fields {
+  display: grid;
+  gap: 0.7rem;
+}
+.edit-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+}
+.edit-details .wide {
+  grid-column: 1 / -1;
+}
+.edit-details button {
+  border: 1px solid var(--color-border);
+}
+.editing .model {
+  position: static;
+  grid-column: 2;
+}
+.editing .model-stage {
+  height: clamp(14rem, 19vw, 22rem);
+  padding: 0;
+}
+.editing .model-layers,
+.editing .model-camera,
+.editing .model-finishes {
+  display: none;
+}
+.editing .model .model-reset {
+  top: 0.45rem;
+  right: 0.45rem;
+  width: 2.35rem;
+  height: 2.35rem;
+}
+@media (max-width: 1150px) {
+  .drawing-tools {
+    justify-content: space-between;
+  }
+  .editing .drawing-tools button {
+    flex-direction: column;
+    gap: 0.18rem;
+    border-radius: var(--radius-panel);
+    font-size: 0.74rem;
+  }
+}
+@media (max-width: 940px) {
+  .editing .project-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  .drafting {
+    grid-area: auto / 1 / auto / -1;
+    height: clamp(29rem, 58svh, 42rem);
+  }
+  .edit-details :is(input, select) {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 650px) {
+  .project.editing {
+    padding-top: 1.1rem;
+  }
+  .editing .project-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .editing .model {
+    grid-column: 1;
+  }
+  .edit-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+  .edit-heading > div:first-child {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .edit-heading .notation {
+    font-size: 0.6rem;
+  }
+  .edit-actions {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .editing .edit-actions button,
+  .editing .drawing-footer button {
+    padding-inline: 0.45rem;
+  }
+  .editing .edit-actions .app-link {
+    min-width: 4.2rem;
+  }
+  .drafting {
+    height: clamp(25rem, 53svh, 32rem);
+  }
+  .drawing-tools {
+    gap: 0;
+    padding: 0.4rem;
+  }
+  .editing .drawing-tools button {
+    padding-inline: 0.25rem;
+    font-size: 0.65rem;
+    min-width: 0;
+  }
+  .drawing-hint,
+  .drawing-footer {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.74rem;
+  }
+  .drawing-footer {
+    padding-block: 0.18rem;
+  }
+  .drawing-footer span {
+    font-size: 0.7rem;
+  }
+  .edit-details {
+    gap: 0.65rem;
+  }
+  .edit-details h2 {
+    font-size: 1.85rem;
+  }
+}
